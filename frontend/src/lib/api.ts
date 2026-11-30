@@ -1,7 +1,6 @@
-const TOKEN_KEY = 'resolvetrip_access_token';
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const TOKEN_KEY = 'plan_hogaya_token';
 
-export class ApiClientError extends Error {
+export class ApiError extends Error {
   status: number;
   code: string;
   requestId?: string;
@@ -14,11 +13,13 @@ export class ApiClientError extends Error {
   }
 }
 
-export function getStoredToken(): string | null {
+export function getToken(): string | null {
+  if (typeof window === 'undefined') return null;
   return localStorage.getItem(TOKEN_KEY);
 }
 
-export function setStoredToken(token: string | null): void {
+export function setToken(token: string | null): void {
+  if (typeof window === 'undefined') return;
   if (token) {
     localStorage.setItem(TOKEN_KEY, token);
   } else {
@@ -27,7 +28,7 @@ export function setStoredToken(token: string | null): void {
 }
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const token = getStoredToken();
+  const token = getToken();
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && options.body) {
     headers.set('Content-Type', 'application/json');
@@ -36,7 +37,8 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const res = await fetch(`${API_BASE}${path}`, {
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || '/api/v1';
+  const res = await fetch(`${baseUrl}${path}`, {
     ...options,
     headers,
   });
@@ -46,16 +48,16 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     let message = res.statusText || 'Request failed';
     let requestId: string | undefined;
     try {
-      const body = await res.json();
-      if (body?.error) {
-        code = body.error.code || code;
-        message = body.error.message || message;
-        requestId = body.error.request_id;
+      const payload = await res.json();
+      if (payload?.error) {
+        code = payload.error.code || code;
+        message = payload.error.message || message;
+        requestId = payload.error.request_id;
       }
     } catch {
-      // ignore non-json error bodies
+      // ignore non-json responses
     }
-    throw new ApiClientError(res.status, code, message, requestId);
+    throw new ApiError(res.status, code, message, requestId);
   }
 
   return (await res.json()) as T;

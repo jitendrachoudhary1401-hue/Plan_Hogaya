@@ -25,7 +25,7 @@ def error_response(
     details: Optional[Any] = None,
 ) -> JSONResponse:
     request_id = getattr(request.state, "request_id", "unknown")
-    payload: dict[str, Any] = {
+    body: dict[str, Any] = {
         "error": {
             "code": code,
             "message": message,
@@ -33,5 +33,5 @@ def error_response(
         }
     }
     if details is not None:
-        payload["error"]["details"] = details
-    return JSONResponse(status_code=status_code, content=payload)
+        body["error"]["details"] = details
+    return JSONResponse(status_code=status_code, content=body)

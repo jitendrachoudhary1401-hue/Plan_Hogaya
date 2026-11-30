@@ -1,1 +1,1 @@
-"""ResolveTrip Travel Disruption Recovery Engine backend package."""
+"""Plan_Hogaya modular monolith backend."""

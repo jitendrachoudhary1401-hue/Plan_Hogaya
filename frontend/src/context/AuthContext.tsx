@@ -1,41 +1,61 @@
+'use client';
+
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { apiRequest, getStoredToken, setStoredToken } from '../lib/api';
-import type { User } from '../types/api';
+import { apiRequest, getToken, setToken } from '@/lib/api';
+
+export interface UserOrganization {
+  id: string;
+  name: string;
+  org_type: 'agency' | 'corporate';
+  slug: string;
+  default_currency: string;
+  default_timezone: string;
+  my_role: string;
+}
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  full_name: string;
+  phone?: string | null;
+  account_type: string;
+  is_verified: boolean;
+  organizations: UserOrganization[];
+}
 
 interface AuthContextValue {
-  user: User | null;
+  user: UserProfile | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  demoLogin: () => Promise<void>;
-  signup: (payload: {
-    display_name: string;
+  register: (payload: {
     email: string;
-    organization_name: string;
-    primary_timezone: string;
     password: string;
+    full_name: string;
+    phone?: string;
+    account_type: 'b2c' | 'b2b_user';
   }) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
-  refreshUser: () => Promise<void>;
+  refreshMe: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const refreshUser = useCallback(async () => {
-    const token = getStoredToken();
+  const refreshMe = useCallback(async () => {
+    const token = getToken();
     if (!token) {
       setUser(null);
       setLoading(false);
       return;
     }
     try {
-      const res = await apiRequest<{ user: User }>('/auth/me');
+      const res = await apiRequest<{ user: UserProfile }>('/auth/me');
       setUser(res.user);
     } catch {
-      setStoredToken(null);
+      setToken(null);
       setUser(null);
     } finally {
       setLoading(false);
@@ -43,48 +63,40 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshUser();
-  }, [refreshUser]);
+    void refreshMe();
+  }, [refreshMe]);
 
-  const login = async (email: string, password: string) => {
-    const res = await apiRequest<{ access_token: string; user: User }>('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ email, password }),
-    });
-    setStoredToken(res.access_token);
-    setUser(res.user);
-  };
-
-  const demoLogin = async () => {
-    const res = await apiRequest<{ access_token: string; user: User }>('/auth/demo-login', {
-      method: 'POST',
-    });
-    setStoredToken(res.access_token);
-    setUser(res.user);
-  };
-
-  const signup = async (payload: {
-    display_name: string;
+  const register = async (payload: {
     email: string;
-    organization_name: string;
-    primary_timezone: string;
     password: string;
+    full_name: string;
+    phone?: string;
+    account_type: 'b2c' | 'b2b_user';
   }) => {
-    const res = await apiRequest<{ access_token: string; user: User }>('/auth/signup', {
+    const res = await apiRequest<{ access_token: string; user: UserProfile }>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
-    setStoredToken(res.access_token);
+    setToken(res.access_token);
+    setUser(res.user);
+  };
+
+  const login = async (email: string, password: string) => {
+    const res = await apiRequest<{ access_token: string; user: UserProfile }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+    setToken(res.access_token);
     setUser(res.user);
   };
 
   const logout = () => {
-    setStoredToken(null);
+    setToken(null);
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, demoLogin, signup, logout, refreshUser }}>
+    <AuthContext.Provider value={{ user, loading, register, login, logout, refreshMe }}>
       {children}
     </AuthContext.Provider>
   );
@@ -92,8 +104,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) {
-    throw new Error('useAuth must be used inside AuthProvider');
-  }
+  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }

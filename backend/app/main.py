@@ -3,39 +3,48 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
-from app.api.v1 import auth, demos, fares, health, org, public, trips
 from app.core.config import settings
+from app.core.database import Base, SessionLocal, engine, get_db
 from app.core.errors import ApiError, error_response
-from app.db.base import Base, SessionLocal, engine
-from app.services.seed import seed_database_if_empty
+from app.core.redis_client import check_redis_health
+from app.modules.identity.router import auth_router, org_router
+from app.modules.identity.service import ensure_standard_roles
+from app.modules.trips.router import router as trips_router
+
+# Register all Phase 1 models for metadata creation
+import app.modules.identity.models  # noqa: F401
+import app.modules.operations.models  # noqa: F401
+import app.modules.trips.models  # noqa: F401
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
-logger = logging.getLogger("resolvetrip")
+logger = logging.getLogger("plan_hogaya")
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
-    if settings.demo_seed_on_startup:
-        db = SessionLocal()
-        try:
-            seed_database_if_empty(db)
-        finally:
-            db.close()
+    db = SessionLocal()
+    try:
+        ensure_standard_roles(db)
+        db.commit()
+    finally:
+        db.close()
     yield
 
 
 app = FastAPI(
     title=settings.app_name,
     version="1.0.0",
-    description="Travel Disruption Recovery Engine API (Decision-Support Platform)",
+    description="Plan_Hogaya — Unified Travel Booking, Connected Itinerary & Disruption Recovery Engine",
     lifespan=lifespan,
 )
 
@@ -88,17 +97,17 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
-@app.exception_handler(Exception)
-async def unhandled_exception_handler(request: Request, exc: Exception):
-    logger.exception("Unhandled error for request_id=%s", getattr(request.state, "request_id", "unknown"))
-    return error_response(request, 500, "INTERNAL_SERVER_ERROR", "An unexpected server error occurred.")
+@app.get("/api/v1/health")
+def health_check():
+    return {"status": "ok", "service": settings.app_name, "environment": settings.app_env}
 
 
-API_PREFIX = "/api/v1"
-app.include_router(health.router, prefix=API_PREFIX)
-app.include_router(auth.router, prefix=API_PREFIX)
-app.include_router(org.router, prefix=API_PREFIX)
-app.include_router(trips.router, prefix=API_PREFIX)
-app.include_router(demos.router, prefix=API_PREFIX)
-app.include_router(fares.router, prefix=API_PREFIX)
-app.include_router(public.router, prefix=API_PREFIX)
+@app.get("/api/v1/ready")
+def readiness_check(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+    return {"status": "ready", "database": "connected", "redis": check_redis_health()}
+
+
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(org_router, prefix="/api/v1")
+app.include_router(trips_router, prefix="/api/v1")

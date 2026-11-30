@@ -15,17 +15,17 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     app_name: str = "Plan_Hogaya API"
-    app_secret_key: str = "resolvetrip-dev-secret-change-in-production-32bytes"
+    app_secret_key: str = "dev-only-change-in-production-32bytes"
     access_token_expire_minutes: int = 720
-    database_url: str = f"sqlite:///{(WORKSPACE_ROOT / 'backend' / 'resolvetrip.db').as_posix()}"
-    cors_origins: str = "http://localhost:5173,http://localhost:3000,http://localhost:8080"
-    provider_adapter_mode: str = "fixture"
-    demo_seed_on_startup: bool = True
-    fare_rules_csv_path: str = str(WORKSPACE_ROOT / "Mumbai-Navi-Mumbai-Fare-Rules.csv")
+
+    # Default PostgreSQL URL; tests/local without Postgres can override DATABASE_URL
+    database_url: str = f"sqlite:///{(WORKSPACE_ROOT / 'backend' / 'plan_hogaya_dev.db').as_posix()}"
+    redis_url: str = "redis://localhost:6379/0"
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
 
 settings = Settings()

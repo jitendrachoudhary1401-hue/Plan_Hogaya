@@ -3,8 +3,10 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 
 from app.core.config import settings
-from app.db.base import Base
-import app.db.models  # noqa: F401
+from app.core.database import Base
+import app.modules.identity.models  # noqa: F401
+import app.modules.operations.models  # noqa: F401
+import app.modules.trips.models  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)
