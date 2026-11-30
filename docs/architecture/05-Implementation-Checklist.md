@@ -15,13 +15,13 @@ Strictly phased delivery: each phase must be tested and verified before advancin
 ---
 
 ## Phase 1: Project Foundation, Database, Auth & Organization Management (Milestone 1)
-- [ ] Configure Docker Compose with **PostgreSQL 16** + **Redis 7** + **Alembic** migrations.
-- [ ] Implement Identity & Base Trips SQLAlchemy 2 models (`users`, `organizations`, `roles`, `organization_members`, `travelers`, `trips`, `trip_travelers`, `audit_logs`).
-- [ ] Implement `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/me` with secure password hashing & JWT sessions.
-- [ ] Implement `/api/v1/organizations` creation and `/api/v1/organizations/{org_id}/members` role assignment (`org_admin`, `agency_agent`, `corporate_manager`, `finance_viewer`, `traveler`).
-- [ ] Implement `/api/v1/trips` create, list, and retrieve with strict B2C/B2B tenant isolation.
-- [ ] Scaffold **Next.js** `web/` app with landing page, register/login, organization creation/member management, and trip creation/viewing.
-- [ ] **Phase 1 Gate Tests:** Verify user registration, login, org creation, member role addition, trip creation, trip retrieval, and cross-tenant access denial.
+- [x] Configure Docker Compose with **PostgreSQL 16** + **Redis 7** + **Alembic** migrations.
+- [x] Implement Identity & Base Trips SQLAlchemy 2 models (`users`, `organizations`, `roles`, `organization_members`, `travelers`, `trips`, `trip_travelers`, `audit_logs`).
+- [x] Implement `/api/v1/auth/register`, `/api/v1/auth/login`, `/api/v1/auth/me` with secure password hashing & JWT sessions.
+- [x] Implement `/api/v1/organizations` creation and `/api/v1/organizations/{org_id}/members` role assignment (`org_admin`, `agency_agent`, `corporate_manager`, `finance_viewer`, `traveler`).
+- [x] Implement `/api/v1/trips` create, list, and retrieve with strict B2C/B2B tenant isolation.
+- [x] Scaffold **Next.js** `frontend/` app (in-place per A1) with landing page, register/login, organization creation/member management, and trip creation/viewing.
+- [x] **Phase 1 Gate Tests:** Verify user registration, login, org creation, member role addition, trip creation, trip retrieval, and cross-tenant access denial.
 
 ## Phase 2: Connected Itinerary Engine & Dependency Graph
 - [ ] Implement `itinerary_items`, `booking_dependencies`, `itinerary_revisions`, `itinerary_revision_items`.
