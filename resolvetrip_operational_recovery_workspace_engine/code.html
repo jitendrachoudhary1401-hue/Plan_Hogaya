@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-container": "#fefcff", "error-container": "#ffdad6", "background": "#faf8ff", "primary-container": "#007bb9", "on-surface-variant": "#3f4850", "primary-fixed-dim": "#93ccff", "on-error-container": "#93000a", "secondary": "#006a61", "surface-bright": "#faf8ff", "outline-variant": "#bfc7d2", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "on-primary-fixed-variant": "#004b73", "on-background": "#131b2e", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#005049", "surface-tint": "#006398", "on-secondary-fixed": "#00201d", "error": "#ba1a1a", "on-primary": "#ffffff", "on-secondary-container": "#006f66", "primary": "#006194", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#6bd8cb", "surface-container-lowest": "#ffffff", "tertiary-container": "#316bf3", "secondary-fixed": "#89f5e7", "on-surface": "#131b2e", "surface-container-high": "#e2e7ff", "surface-container": "#eaedff", "secondary-container": "#86f2e4", "surface-dim": "#d2d9f4", "inverse-surface": "#283044", "tertiary-fixed": "#dbe1ff", "surface-container-highest": "#dae2fd", "tertiary-fixed-dim": "#b4c5ff", "primary-fixed": "#cce5ff", "outline": "#707881", "on-tertiary-fixed-variant": "#003ea8", "on-primary-container": "#fdfcff", "inverse-on-surface": "#eef0ff", "surface": "#faf8ff", "on-tertiary-fixed": "#00174b", "on-primary-fixed": "#001d31", "inverse-primary": "#93ccff", "surface-variant": "dae2fd", "tertiary": "#0051d5" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "margin-lg": "2rem", "space-sm": "0.5rem", "margin-md": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "1rem", "gutter-md": "1.5rem", "space-xs": "0.25rem", "gutter-lg": "1.5rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "data-mono": ["JetBrains Mono"], "label-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-lg-mobile": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><div class="fixed top-0 left-0 w-full z-50 bg-inverse-surface text-inverse-on-surface px-margin-lg py-space-xs"><div class="w-full flex flex-wrap items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span class="font-label-sm text-label-sm uppercase tracking-wide">ResolveTrip Interactive Prototype — Decision-Support Engine</span></div><div class="flex items-center gap-space-sm font-label-sm text-label-sm"><span class="text-outline-variant">Switch Mode:</span><a class="text-inverse-on-surface hover:text-primary-fixed font-label-sm text-label-sm" data-path="home" href="#">Public Website</a><span class="text-outline-variant">|</span><a class="text-primary-fixed hover:text-on-primary font-label-sm text-label-sm" data-path="overview-dashboard" href="#">Auth Workspace</a><span class="text-outline-variant">|</span><a class="text-outline-variant hover:text-inverse-on-surface font-label-sm text-label-sm" href="#">Reset Demo State</a></div></div></div><aside class="fixed left-0 top-7 h-[calc(100vh-1.75rem)] w-64 bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between pt-space-md pb-space-lg"><div class="flex flex-col gap-space-md"><div class="px-space-md flex items-center gap-space-sm"><img alt="ResolveTrip Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvPlqN7TbWsNEG1JMHiWFd_D0JmkWkORaxNZKM1h9tGwQ-ums7pDy_HN91XhL_MhSqwBWzoMQliogP7z79xdhcckPlPohOwNrnAsMSX4CSsxJqpe1tGRkOb9USFkvYc9IslOJIDMA5dQPMNvAEaZELWcFIntq08T21Pyyv9gA66CcMhIcgMnvhvVjfeVfkoLMBgWqzHQYkZk4PUxulVbm_I90RjF1hm-aaopmYETZ"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">ResolveTrip</span><span class="font-label-sm text-label-sm text-on-surface-variant">TMC Console v3.8</span></div></div><nav class="flex flex-col gap-space-xs px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-label-md text-label-md rounded-lg" data-path="overview-dashboard" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">grid_view</span>Overview Dashboard</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="trips-and-itineraries" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">connecting_airports</span>Trips &amp; Itineraries</a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="disruptions-and-cases" href="#"><span class="flex items-center"><span class="material-symbols-outlined mr-space-sm text-[20px]">warning</span>Disruptions &amp; Cases</span><span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded-full bg-error-container text-on-error-container">14</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="travelers" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">groups</span>Travelers</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reports-and-analytics" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">analytics</span>Reports &amp; Analytics</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">settings</span>Settings</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="help-and-support" href="#"><span class="material-symbols-outlined mr-space-sm text-[20px]">help</span>Help &amp; Support</a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><div class="p-space-sm bg-surface-container rounded-lg flex items-center justify-between"><div class="flex flex-col"><span class="font-label-sm text-label-sm text-on-surface-variant">Active Engine</span><span class="font-label-md text-label-md text-secondary font-semibold">Auto-Rebook Live</span></div><span class="w-2.5 h-2.5 rounded-full bg-secondary"></span></div></div></aside><div class="pl-64"><header class="fixed top-7 left-64 right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-30 flex items-center justify-between px-margin-lg"><div class="flex items-center gap-space-md"><img alt="ResolveTrip Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIaAc6ID1WH0N1QUqbHnfXia_YGWuXKh2Te33H_6KR6M2HCUDW2x_4Ucd4HGhaMzFjTP2l98QkUICmAWd3R76zYx82M_daqLB0oB4sld3mkAWwkrxd8D8Sije28c_RsSonmOXH_qD-9VWZW7xTEp9sfytPd0_xOObUozTAHxKwLHu7rCmIHFt_J-qmAzHGXko5iOqbPnB-HAqxA7h7nQ80o-HgZigiWlgHpwONE1G2"/><div class="hidden sm:flex items-center bg-surface-container-lowest rounded-lg px-space-md py-space-xs shadow-[0_1px_8px_rgba(0,0,0,0.02)]"><span class="material-symbols-outlined text-outline text-[18px] mr-space-xs">search</span><span class="font-body-sm text-body-sm text-outline">Search PNR, flight code, passenger...</span></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md px-space-md py-space-xs rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-[18px] text-tertiary-container">bolt</span>Quick Scenario Trigger</button><button class="relative p-space-xs rounded-lg hover:bg-surface-container-high text-on-surface-variant transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-tight">Sarah Jenkins</span><span class="font-label-sm text-label-sm text-on-surface-variant">Horizon Corporate Travel</span></div><span class="material-symbols-outlined text-outline-variant text-[18px]">expand_more</span></div></div></header><main class="relative pt-16 w-full px-margin-lg bg-surface"><div class="flex flex-col w-full">
+<!-- Demo Scenario Announcement Ribbon -->
+<div class="mb-space-lg p-space-md rounded-lg bg-surface-container-high text-on-surface flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-error-container text-[24px]">crisis_alert</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface">Active Scenario: Traveler Priya Sharma (Trip #RT-8921 to Mumbai, BOM)</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container uppercase">Flight AI-310 Delayed 2h 15m</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Downstream transfer violation &amp; dinner schedule conflict detected. Test automated decision chain or reset mock state.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full md:w-auto shrink-0">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface text-label-md font-label-md shadow-sm transition-all" id="scenario-toggle-btn" onclick="toggleScenarioAlternative()">
+<span class="material-symbols-outlined text-[16px] text-tertiary">swap_horiz</span>
+<span id="scenario-toggle-label">Switch to Departure Scenario</span>
+</button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-space-xs px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container text-label-md font-label-md shadow-sm transition-all" onclick="resetWorkspaceDemoState()">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+        Reset Demo
+      </button>
+</div>
+</div>
+<!-- Primary Workspace Tabs Sub-bar -->
+<div class="mb-space-lg flex items-center gap-space-xs overflow-x-auto bg-surface-container-low p-1.5 rounded-xl shadow-inner scrollbar-none">
+<button class="ws-tab active flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors bg-surface-container-lowest text-primary shadow-sm whitespace-nowrap" id="tab-overview" onclick="switchTab('overview')">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+      1. Overview Dashboard
+    </button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-itinerary" onclick="switchTab('itinerary')">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+      2. Itinerary Dependency Graph
+      <span class="w-2 h-2 rounded-full bg-error"></span>
+</button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-impact" onclick="switchTab('impact')">
+<span class="material-symbols-outlined text-[18px]">troubleshoot</span>
+      3. Impact Analysis
+    </button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-options" onclick="switchTab('options')">
+<span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+      4. Recovery Options
+      <span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded-full bg-secondary-fixed text-on-secondary-fixed">3 Plans</span>
+</button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-detail" onclick="switchTab('detail')">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+      5. Review &amp; Apply
+    </button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-cases" onclick="switchTab('cases')">
+<span class="material-symbols-outlined text-[18px]">cases</span>
+      6. All Cases (14)
+    </button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-travelers" onclick="switchTab('travelers')">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+      7. Travelers
+    </button>
+<button class="ws-tab flex items-center gap-space-xs px-space-md py-2 rounded-lg font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-reports" onclick="switchTab('reports')">
+<span class="material-symbols-outlined text-[18px]">insights</span>
+      8. Analytics &amp; SLA
+    </button>
+</div>
+<!-- Notification Toast Placeholder -->
+<div class="hidden fixed bottom-6 right-6 z-50 p-space-md rounded-xl bg-inverse-surface text-inverse-on-surface shadow-2xl flex items-center gap-space-md transition-all" id="demo-toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">verified</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-semibold" id="toast-title">Workspace State Synced</span>
+<span class="font-body-sm text-body-sm text-outline-variant" id="toast-body">Demo itinerary reset to live DEL-BOM delay state.</span>
+</div>
+<button class="text-outline-variant hover:text-inverse-on-surface ml- space-md" onclick="hideToast()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 1: OVERVIEW DASHBOARD -->
+<!-- ========================================================================= -->
+<div class="tab-panel flex flex-col gap-space-lg" id="panel-overview">
+<!-- Top Level Real-Time Ops Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-md text-label-md">Active Managed Trips</span>
+<span class="material-symbols-outlined text-[20px] text-primary">luggage</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">142</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">+8 departures today</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline text-body-sm">
+<span>Global corporate roster</span>
+<span class="font-data-mono text-data-mono">92% on time</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-md text-label-md">Active Disruptions</span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl text-error">3</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">1 Critical Priority</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline text-body-sm">
+<span>Priya Sharma (BOM)</span>
+<span class="text-error font-data-mono text-data-mono font-semibold">Action needed</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-md text-label-md">Upstream Risk Alerts</span>
+<span class="material-symbols-outlined text-[20px] text-tertiary">airplanemode_active</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl text-on-surface">7</span>
+<span class="font-label-sm text-label-sm text-outline-variant font-semibold">Weather &amp; Congestion</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline text-body-sm">
+<span>DEL, LHR, FRA corridors</span>
+<span class="font-data-mono text-data-mono text-secondary">Auto-monitoring</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-space-xs">
+<span class="font-label-md text-label-md">Resolution SLA Performance</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-headline-xl text-headline-xl text-secondary">98.4%</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Target &gt;95%</span>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-outline text-body-sm">
+<span>Avg resolution time</span>
+<span class="font-data-mono text-data-mono font-semibold">18.2 min</span>
+</div>
+</div>
+</div>
+<!-- Active Spotlight / Quick Recovery Action -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold uppercase">URGENT CASE SPOTLIGHT</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">PNR: 8F2Q9A | Flight AI-310</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface">Mumbai Arrival Cascading Delay: Priya Sharma</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Air India AI-310 (DEL to BOM) delayed by 2h 15m due to late arriving aircraft in Delhi. Arrival bumped from 18:30 to 20:45 IST. 
+          Private driver pickup at 19:15 will be forfeited without proactive reschedule. Evening welcome dinner at San-Qi (20:30) is currently impossible.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-sm w-full lg:w-auto shrink-0">
+<button class="flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface font-label-lg text-label-lg shadow-sm transition-all" onclick="switchTab('itinerary')">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+          Inspect Graph
+        </button>
+<button class="flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg shadow-sm transition-all" onclick="switchTab('options')">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+          Open Mumbai Recovery Case
+        </button>
+</div>
+</div>
+<!-- Disruption Incident Live Feed & Severity Matrix -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md">
+<!-- Left 2 Cols: Disruption Incident Feed -->
+<div class="lg:col-span-2 p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">format_list_bulleted</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Active Disruption Triage Feed</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live sync via Amadeus / FlightAware</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1: Mumbai AI-310 (Urgent) -->
+<div class="p-space-md rounded-lg bg-error-container/20 hover:bg-error-container/30 cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm" onclick="switchTab('itinerary')">
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-error text-on-error flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">flight_takeoff</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface">Priya Sharma — VP Tech</span>
+<span class="font-label-sm text-label-sm px-2 py-0.2 rounded-full bg-error-container text-on-error-container font-bold">URGENT</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">DEL → BOM (#RT-8921)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI-310 +135m delay. Private Chauffeur &amp; San-Qi Dinner conflict.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end sm:self-center">
+<span class="font-data-mono text-data-mono text-error font-semibold">T-Minus 1h 45m</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Item 2: London Heathrow BA-142 (At Risk) -->
+<div class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">cloud</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface">David Chen — Director BD</span>
+<span class="font-label-sm text-label-sm px-2 py-0.2 rounded-full bg-surface-container-highest text-on-surface font-semibold">AT RISK</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">LHR → JFK (#RT-7410)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">BA-142 holding pattern due to fog. Layover buffer tight (35 min remaining).</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end sm:self-center">
+<span class="font-data-mono text-data-mono text-on-surface-variant">T-Minus 4h 10m</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+<!-- Item 3: Frankfurt LH-400 (Protected/Resolved) -->
+<div class="p-space-md rounded-lg bg-surface-container hover:bg-surface-container-high cursor-pointer transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface">Helena Vance — CFO</span>
+<span class="font-label-sm text-label-sm px-2 py-0.2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">PROTECTED</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">FRA → SIN (#RT-6392)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Gate change resolved. Automatic VIP fast-track notification pushed to traveler app.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end sm:self-center">
+<span class="font-data-mono text-data-mono text-secondary font-semibold">Resolved</span>
+<span class="material-symbols-outlined text-outline text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right 1 Col: Operational Recovery Performance Widget -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Auto-Resolver Telemetry</span>
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Engine calculations on 24-hour buffer resilience:</span>
+<!-- Mini Progress Rings / Gauges using Inline SVG -->
+<div class="flex items-center justify-around py-space-md">
+<div class="flex flex-col items-center">
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute font-data-mono text-data-mono font-bold text-on-surface">94%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Ground Sync</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="relative w-20 h-20 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="88, 100" stroke-width="3"></path>
+</svg>
+<span class="absolute font-data-mono text-data-mono font-bold text-on-surface">88%</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">Cost Preserved</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs p-space-sm rounded-lg bg-surface-container-low text-on-surface">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Autonomous Suggestions Generated</span>
+<span class="font-data-mono font-semibold">41 today</span>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">TMC Agent Approval Time</span>
+<span class="font-data-mono font-semibold">2m 40s avg</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full py-2.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-all flex items-center justify-center gap-space-xs" onclick="switchTab('reports')">
+<span>View Detailed SLA Metrics</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 2: TRIP & ITINERARY WORKSPACE (#RT-8921) -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-itinerary">
+<!-- Traveler Profile Banner Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
+<div class="flex items-center gap-space-md">
+<div class="relative w-16 h-16 rounded-full overflow-hidden bg-primary shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Professional corporate headshot portrait of an executive female leader named Priya Sharma in business attire, confident, studio lighting with soft cool slate backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ocMbYNk-zyQAq2WwMatTsfNphKxAre3ms_cxLMW607Kmgtjea-27vDoe5bGcy_ncfvP1xfDYVBzzfN6L-DEqcdyIM11hrQqlFCvM4s1lQMaH8EofxwqXmaHg58hXt3iy6dhNkmlouLyUc0frNo8JsEElva9qcrUbjxrO6PHVLRm0bOD0cqjD14qSihPxsqel5VcVF-r6lNhCnqJDNTKJKkpYYAHyxc6lQLrsEL96"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-md text-headline-md text-on-surface">Priya Sharma</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">VIP TIER 1</span>
+<span class="font-data-mono text-data-mono text-outline">ID: EMP-90214</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">VP Technology • Horizon Corporate Enterprises • Mumbai Tech Summit Delegator</span>
+<div class="flex items-center gap-space-md mt-1 font-body-sm text-body-sm text-outline flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">phone</span> +91 98201 54321</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">mail</span> p.sharma@horizoncorp.internal</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">flight</span> Policy: Class A (Same-day auto-rebook allowed)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-sm w-full lg:w-auto">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors" onclick="switchTab('impact')">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+          View Dependency Cascade
+        </button>
+<button class="px-space-md py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center justify-center gap-space-xs transition-colors shadow-sm" onclick="switchTab('options')">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+          Generate Recovery Options
+        </button>
+</div>
+</div>
+<!-- Mumbai Itinerary Dependency Chain Graph -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Sequential Itinerary Graph (Trip #RT-8921)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Time-ordered segments displaying hard dependencies, calculated transit buffers, and delay cascades.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-error font-semibold flex items-center gap-1">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-ping"></span>
+            2 Severe Conflicts Detected
+          </span>
+</div>
+</div>
+<!-- Segment Sequence Vertical/Horizontal Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+<!-- Segment 1: Inbound Flight (DELAYED) -->
+<div class="p-space-md rounded-xl bg-error-container/20 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error text-on-error font-bold">SEGMENT 1 • DELAYED</span>
+<span class="font-data-mono text-data-mono text-error font-bold">+135 MIN</span>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-error text-[20px]">flight_land</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Air India AI-310</span>
+</div>
+<div class="flex items-center justify-between font-data-mono text-data-mono text-on-surface my-space-xs">
+<div class="text-left">
+<span class="text-outline font-label-sm block">DEL (Delhi)</span>
+<span class="font-bold">16:15 IST</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_forward</span>
+<div class="text-right">
+<span class="text-outline font-label-sm block">BOM (Mumbai T2)</span>
+<span class="line-through text-outline">18:30</span>
+<span class="text-error font-bold block">20:45 IST</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest/80 text-on-surface-variant font-body-sm text-body-sm mt-space-sm">
+<span class="font-semibold text-error">Direct Disruption:</span> Late inbound turn from IXC. Aircraft currently airborne.
+            </div>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Terminal 2 Arrival</span>
+<span class="font-data-mono text-data-mono">Baggage Belt 04</span>
+</div>
+</div>
+<!-- Segment 2: Chauffeur Airport Transfer (MISSED CONNECTION) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">SEGMENT 2 • MISSED</span>
+<span class="font-data-mono text-data-mono text-error font-bold">-90m BUFFER</span>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-error text-[20px]">directions_car</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Private Chauffeur</span>
+</div>
+<div class="flex items-center justify-between font-data-mono text-data-mono text-on-surface my-space-xs">
+<div class="text-left">
+<span class="text-outline font-label-sm block">Pickup: BOM T2</span>
+<span class="line-through text-outline">19:15 IST</span>
+<span class="text-error font-bold block">Elapsed</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_forward</span>
+<div class="text-right">
+<span class="text-outline font-label-sm block">Drop: St. Regis</span>
+<span class="text-outline font-bold">20:00 IST</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-error-container/20 text-on-surface-variant font-body-sm text-body-sm mt-space-sm">
+<span class="font-semibold text-error">Cascade Impact:</span> Driver grace period is 45 min. Driver will depart at 20:00 without dispatch modification.
+            </div>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Provider: Blacklane Mumbai</span>
+<span class="font-data-mono text-data-mono">Ref: BLK-4912</span>
+</div>
+</div>
+<!-- Segment 3: Hotel Check-In (CONFIRMED SAFE) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">SEGMENT 3 • SAFE</span>
+<span class="font-data-mono text-data-mono text-secondary font-bold">GUARANTEED</span>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">hotel</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">The St. Regis Mumbai</span>
+</div>
+<div class="flex items-center justify-between font-data-mono text-data-mono text-on-surface my-space-xs">
+<div class="text-left">
+<span class="text-outline font-label-sm block">Lower Parel</span>
+<span class="font-bold">Standard 15:00+</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">schedule</span>
+<div class="text-right">
+<span class="text-outline font-label-sm block">Late Hold Window</span>
+<span class="text-secondary font-bold">Until 23:59 IST</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-secondary-fixed/30 text-on-surface-variant font-body-sm text-body-sm mt-space-sm">
+<span class="font-semibold text-secondary">Secured:</span> Corporate corporate guarantee holds room regardless of late evening flight arrival.
+            </div>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Executive Premier Suite</span>
+<span class="font-data-mono text-data-mono">Conf: STR-9811</span>
+</div>
+</div>
+<!-- Segment 4: Executive Dinner at San-Qi (CONFLICT) -->
+<div class="p-space-md rounded-xl bg-error-container/20 flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 right-0 h-1 bg-error"></div>
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error text-on-error font-bold">SEGMENT 4 • CONFLICT</span>
+<span class="font-data-mono text-data-mono text-error font-bold">UNREACHABLE</span>
+</div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-error text-[20px]">restaurant</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Dinner at San-Qi</span>
+</div>
+<div class="flex items-center justify-between font-data-mono text-data-mono text-on-surface my-space-xs">
+<div class="text-left">
+<span class="text-outline font-label-sm block">Reservation</span>
+<span class="font-bold">20:30 IST</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">error</span>
+<div class="text-right">
+<span class="text-outline font-label-sm block">Projected Arrive</span>
+<span class="text-error font-bold block">21:40 IST</span>
+</div>
+</div>
+<div class="p-space-xs rounded bg-surface-container-lowest/80 text-on-surface-variant font-body-sm text-body-sm mt-space-sm">
+<span class="font-semibold text-error">Schedule Overlap:</span> Dinner starts 15m before plane lands. Client host will arrive alone without intervention.
+            </div>
+</div>
+<div class="mt-space-md pt-space-xs text-on-surface-variant font-label-sm text-label-sm flex items-center justify-between">
+<span>Client Welcome (4 Pax)</span>
+<span class="font-data-mono text-data-mono">Table: VIP Room 2</span>
+</div>
+</div>
+</div>
+<!-- Dependency Timeline Buffer Visualization -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Calculated Timeline Overlap</span>
+<!-- Timeline Bar Comparison -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between text-body-sm font-label-md text-on-surface-variant">
+<span>18:00 IST</span>
+<span>19:00 IST</span>
+<span>20:00 IST</span>
+<span>21:00 IST</span>
+<span>22:00 IST</span>
+</div>
+<div class="relative h-10 w-full bg-surface-container rounded-lg overflow-hidden flex items-center">
+<!-- Scheduled Flight -->
+<div class="absolute left-[5%] w-[12%] h-7 bg-primary text-on-primary text-label-sm font-label-sm rounded flex items-center justify-center opacity-40" title="Original Flight">
+              AI-310 (Orig)
+            </div>
+<!-- Delayed Actual Flight -->
+<div class="absolute left-[15%] w-[42%] h-8 bg-error text-on-error text-label-sm font-label-sm rounded flex items-center justify-center font-bold" title="Delayed Flight AI-310">
+              AI-310 In-Flight (Lands 20:45)
+            </div>
+<!-- Scheduled Pickup (Orphaned) -->
+<div class="absolute left-[25%] w-[18%] h-7 bg-outline-variant text-inverse-on-surface text-label-sm font-label-sm rounded flex items-center justify-center opacity-60 line-through">
+              Transfer (19:15)
+            </div>
+<!-- Dinner Conflict -->
+<div class="absolute left-[50%] w-[25%] h-8 bg-error-container text-on-error-container text-label-sm font-label-sm rounded flex items-center justify-center font-bold ring-2 ring-error">
+              Dinner San-Qi (20:30)
+            </div>
+</div>
+<div class="flex items-center gap-space-md mt-space-xs text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-error"></span> Active Flight Delay (Lands 20:45)</span>
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-error-container ring-1 ring-error"></span> Unreachable Dinner (20:30)</span>
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-outline-variant"></span> Broken Buffer Transfer</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 3: DISRUPTION IMPACT ANALYSIS -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-impact">
+<!-- Analysis Header -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-md text-headline-md text-on-surface">Plain-Language Dependency Calculus</span>
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">BOM Ground Matrix</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-1">
+          ResolveTrip algorithmic logic models airport baggage turnaround (30m), Western Express Highway evening traffic peak (45m), and cancellation penalty thresholds.
+        </p>
+</div>
+<button class="px-space-lg py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center gap-space-xs shadow-sm transition-all shrink-0" onclick="switchTab('options')">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        Evaluate 3 Mitigations
+      </button>
+</div>
+<!-- Impact Cards Split Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+<!-- Ground Transfer Impact -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">TRANSFER DEFICIT</span>
+<span class="material-symbols-outlined text-error text-[20px]">directions_car</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Blacklane Chauffeur</span>
+<div class="mt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Booked Driver Wait Limit:</span>
+<span class="font-data-mono font-semibold">20:00 IST (45m)</span>
+</div>
+<div class="flex justify-between">
+<span>Estimated Baggage Claim:</span>
+<span class="font-data-mono font-semibold">21:15 IST</span>
+</div>
+<div class="flex justify-between text-error font-semibold">
+<span>Shortfall Margin:</span>
+<span class="font-data-mono">-1h 15m (Definite No-Show)</span>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded bg-surface-container text-body-sm text-on-surface">
+<strong>Financial Hazard:</strong> Non-rebooked no-show results in 100% forfeiture of driver fee (₹4,200 INR). Rescheduling requires minimum 30-min prior alert.
+          </div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm text-primary font-semibold">
+<span>Reschedule window open</span>
+<span class="font-data-mono">T-45m left</span>
+</div>
+</div>
+<!-- Dinner & Activity Conflict -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">CLIENT EXPERIENCE RISK</span>
+<span class="material-symbols-outlined text-error text-[20px]">restaurant_menu</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">San-Qi Welcome Dinner</span>
+<div class="mt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Reservation Pax:</span>
+<span class="font-data-mono font-semibold">4 Guests (Client VP Present)</span>
+</div>
+<div class="flex justify-between">
+<span>Kitchen Last Seating:</span>
+<span class="font-data-mono font-semibold">22:00 IST</span>
+</div>
+<div class="flex justify-between text-error font-semibold">
+<span>Earliest In-Person Arrival:</span>
+<span class="font-data-mono">22:05 IST (Late)</span>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded bg-surface-container text-body-sm text-on-surface">
+<strong>Relational Hazard:</strong> Strategic vendor negotiation dinner. Missing in person without preemptive concierge notification damages client rapport.
+          </div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm text-secondary font-semibold">
+<span>St. Regis Room Dining available</span>
+<span class="font-data-mono">Open 24/7</span>
+</div>
+</div>
+<!-- Hotel Accommodation State -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">HOTEL STABLE</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">hotel_class</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">St. Regis Mumbai</span>
+<div class="mt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Room Category:</span>
+<span class="font-data-mono font-semibold">Executive Suite</span>
+</div>
+<div class="flex justify-between">
+<span>Guaranteed Check-in:</span>
+<span class="font-data-mono font-semibold">Corporate Card Hold</span>
+</div>
+<div class="flex justify-between text-secondary font-semibold">
+<span>Room Risk:</span>
+<span class="font-data-mono">0% (Safe until 06:00 tomorrow)</span>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded bg-surface-container text-body-sm text-on-surface">
+<strong>Opportunity:</strong> Pre-alert hotel concierge to have executive suite pre-keyed and prepare express in-room culinary amenities upon arrival.
+          </div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-label-sm text-secondary font-semibold">
+<span>Hotel API connected</span>
+<span class="font-data-mono">Live Sync OK</span>
+</div>
+</div>
+</div>
+<!-- Causal Path Diagram -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface">Root-Cause to Downstream Failure Chain</span>
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-sm p-space-md rounded-lg bg-surface-container-low text-on-surface">
+<div class="flex-1 p-space-sm rounded bg-surface-container-lowest shadow-xs text-center">
+<span class="font-label-sm text-label-sm text-error font-bold block">TRIGGER</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1">DEL Late Turn</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI-310 +2h 15m delay</span>
+</div>
+<span class="material-symbols-outlined text-outline text-center text-[24px]">trending_flat</span>
+<div class="flex-1 p-space-sm rounded bg-surface-container-lowest shadow-xs text-center">
+<span class="font-label-sm text-label-sm text-error font-bold block">CASCADE 1</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1">Transfer Void</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Driver wait grace breached</span>
+</div>
+<span class="material-symbols-outlined text-outline text-center text-[24px]">trending_flat</span>
+<div class="flex-1 p-space-sm rounded bg-surface-container-lowest shadow-xs text-center">
+<span class="font-label-sm text-label-sm text-error font-bold block">CASCADE 2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface block mt-1">Dinner Missed</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">San-Qi 20:30 table lost</span>
+</div>
+<span class="material-symbols-outlined text-outline text-center text-[24px]">trending_flat</span>
+<div class="flex-1 p-space-sm rounded bg-secondary-fixed/40 shadow-xs text-center">
+<span class="font-label-sm text-label-sm text-secondary font-bold block">RECOVERY ACTION</span>
+<span class="font-headline-sm text-headline-sm text-secondary block mt-1">ResolveTrip AI</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auto-renegotiate 3 steps</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 4: RECOVERY OPTIONS COMPARISON -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-options">
+<!-- Filter Bar & Comparison Title -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Autonomous Mitigation Plans</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Algorithms evaluated 6 available options. Presenting top 3 policy-compliant recovery models.</p>
+</div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Sort &amp; Filter:</span>
+<button class="px-space-sm py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm" id="sort-rec" onclick="sortOptions('recommended')">Recommended</button>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label-sm" id="sort-cost" onclick="sortOptions('cost')">Lowest Delta Cost</button>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest text-label-sm font-label-sm" id="sort-spd" onclick="sortOptions('speed')">Fastest Arrival</button>
+</div>
+</div>
+<!-- 3 Options Side-by-Side Cards -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md" id="options-container">
+<!-- Option A (RECOMMENDED - Balanced) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col justify-between shadow-md relative overflow-hidden transition-all hover:scale-[1.01]" id="card-option-a">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-primary"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-bold uppercase tracking-wider">OPTION A • RECOMMENDED</span>
+<span class="font-data-mono text-data-mono font-bold text-primary">Score: 98/100</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Balanced Concierge Reschedule</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Preserve private transfer with revised 21:15 driver slot &amp; shift dinner to private suite course.</span>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-xs text-body-sm text-on-surface">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Private Chauffeur:</span>
+<span class="font-data-mono font-semibold">Rescheduled to 21:15</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Chauffeur Fee Delta:</span>
+<span class="font-data-mono font-semibold text-primary">+₹650 INR (~$8 USD)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">San-Qi Dinner:</span>
+<span class="font-data-mono font-semibold">Converted to 21:45 Room Dining</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Client VIP Rapport:</span>
+<span class="text-secondary font-semibold">Host Concierge Sent</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Missed Itinerary Events:</span>
+<span class="font-data-mono font-bold text-secondary">0 Events Missed</span>
+</div>
+</div>
+<div class="mt-space-md flex flex-col gap-1 text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Driver confirmed available for delayed flight gate meet
+            </span>
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              San-Qi executive chef confirmed identical in-room tasting menu
+            </span>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Net Financial Impact</span>
+<span class="font-headline-md text-headline-md text-primary font-bold">+₹650 INR</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-sm transition-all" onclick="inspectPlan('A')">
+<span>Inspect &amp; Apply Option A</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Option B (Fastest / Lowest Friction) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col justify-between shadow-sm relative overflow-hidden transition-all hover:scale-[1.01]" id="card-option-b">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-outline-variant"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold uppercase">OPTION B • FASTEST</span>
+<span class="font-data-mono text-data-mono font-bold text-on-surface-variant">Score: 84/100</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">On-Demand Airport Taxi Switch</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Release booked driver penalty-free. Traveler boards Priority Airport Pre-paid Mercedes at curb.</span>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-xs text-body-sm text-on-surface">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Private Chauffeur:</span>
+<span class="font-data-mono text-error font-semibold">Cancelled (₹0 penalty)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Airport Taxi Cost:</span>
+<span class="font-data-mono font-semibold">+₹1,800 INR (~$22 USD)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">San-Qi Dinner:</span>
+<span class="font-data-mono font-semibold">Converted to In-Room Menu</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Curb Wait Time:</span>
+<span class="font-data-mono font-semibold">~10 min queue</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Missed Itinerary Events:</span>
+<span class="font-data-mono font-bold text-secondary">0 Events Missed</span>
+</div>
+</div>
+<div class="mt-space-md flex flex-col gap-1 text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Instant departure upon baggage receipt
+            </span>
+<span class="flex items-center gap-1 text-outline font-semibold">
+<span class="material-symbols-outlined text-[16px]">info</span>
+              Traveler must submit expensable physical taxi receipt
+            </span>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Net Financial Impact</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">+₹1,800 INR</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md flex items-center justify-center gap-space-xs transition-all" onclick="inspectPlan('B')">
+<span>Inspect &amp; Apply Option B</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Option C (Cost-Optimized / Zero Budget Delta) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col justify-between shadow-sm relative overflow-hidden transition-all hover:scale-[1.01]" id="card-option-c">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-outline-variant"></div>
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold uppercase">OPTION C • ZERO COST</span>
+<span class="font-data-mono text-data-mono font-bold text-on-surface-variant">Score: 71/100</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Shared Shuttle &amp; Dinner Credit</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Re-slot to St. Regis luxury shared shuttle slot at 21:30. Cancel formal dining for hotel credit voucher.</span>
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-xs text-body-sm text-on-surface">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Ground Transit:</span>
+<span class="font-data-mono font-semibold">Shared Luxury Shuttle</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Transit Delta:</span>
+<span class="font-data-mono font-semibold text-secondary">₹0 INR (Included)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">San-Qi Dinner:</span>
+<span class="font-data-mono text-error font-semibold">Cancelled (Credit Saved)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Hotel Credit Issued:</span>
+<span class="font-data-mono font-semibold text-secondary">+₹3,500 F&amp;B Voucher</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Missed Itinerary Events:</span>
+<span class="font-data-mono font-bold text-error">1 Event Cancelled</span>
+</div>
+</div>
+<div class="mt-space-md flex flex-col gap-1 text-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Zero incremental corporate spend
+            </span>
+<span class="flex items-center gap-1 text-error font-semibold">
+<span class="material-symbols-outlined text-[16px]">cancel</span>
+              Traveler misses formal client interaction
+            </span>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md flex flex-col gap-space-xs">
+<div class="flex items-baseline justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-outline">Net Financial Impact</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">₹0 INR</span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest font-label-md text-label-md flex items-center justify-center gap-space-xs transition-all" onclick="inspectPlan('C')">
+<span>Inspect &amp; Apply Option C</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 5: OPTION DETAIL, REVIEW & APPLY -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-detail">
+<!-- Breadcrumb / Return to Comparison -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-1 text-primary hover:underline font-label-md text-label-md" onclick="switchTab('options')">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          Back to Options Comparison
+        </button>
+<span class="text-outline">/</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold" id="inspected-plan-title">Option A: Balanced Concierge Reschedule</span>
+</div>
+<div class="p-space-xs px-space-sm rounded bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">gavel</span>
+        Decision-support only — Direct GDS/API tickets uncommitted until authorized
+      </div>
+</div>
+<!-- Before / After Comparative Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+<!-- BEFORE DISRUPTION RECOVERY -->
+<div class="p-space-lg rounded-xl bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Original Collapsed State</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error text-on-error font-bold">CONFLICTING</span>
+</div>
+<div class="flex flex-col gap-space-sm font-body-sm text-body-sm">
+<div class="p-space-sm rounded bg-surface-container-lowest text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 1: AI-310 (Air India)</span>
+<span class="font-data-mono font-semibold text-error">Delayed arrival at 20:45 IST (+135 min)</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 2: Blacklane Chauffeur</span>
+<span class="font-data-mono font-semibold text-error">Scheduled 19:15 IST • Driver departs BOM at 20:00 (No-Show Fee: ₹4,200)</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 3: Hotel Check-In</span>
+<span class="font-data-mono font-semibold">St. Regis arrival projected ~22:00 IST</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 4: San-Qi Dinner</span>
+<span class="font-data-mono font-semibold text-error">Booked 20:30 IST • Table cancelled due to 90 min arrival delay</span>
+</div>
+</div>
+</div>
+<!-- AFTER RECOVERY (PROPOSED WORKING ITINERARY) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Proposed Working Itinerary (Resolved)</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">100% PROTECTED</span>
+</div>
+<div class="flex flex-col gap-space-sm font-body-sm text-body-sm">
+<div class="p-space-sm rounded bg-surface-container-low text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 1: AI-310 (Air India)</span>
+<span class="font-data-mono font-semibold text-on-surface">Lands 20:45 IST • Gate meet coordinated</span>
+</div>
+<div class="p-space-sm rounded bg-secondary-fixed/20 text-on-surface flex flex-col">
+<span class="text-secondary font-label-sm font-semibold">Segment 2: Blacklane Chauffeur Rescheduled</span>
+<span class="font-data-mono font-semibold text-secondary">Pickup adjusted to 21:15 IST • Buffer Fee: +₹650 INR</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low text-on-surface flex flex-col">
+<span class="text-on-surface-variant font-label-sm">Segment 3: Hotel Check-In</span>
+<span class="font-data-mono font-semibold">St. Regis arrival 21:55 IST • Mobile key pre-authorized</span>
+</div>
+<div class="p-space-sm rounded bg-secondary-fixed/20 text-on-surface flex flex-col">
+<span class="text-secondary font-label-sm font-semibold">Segment 4: Re-routed In-Suite Dining Experience</span>
+<span class="font-data-mono font-semibold text-secondary">San-Qi Tasting Menu served in Suite 1402 at 22:15 IST</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Communication Dispatch Previews -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface">Automated Outbound Notifications (Ready to Dispatch)</span>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Traveler SMS -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-primary">SMS &amp; Traveler App Push (Priya Sharma)</span>
+<span class="material-symbols-outlined text-[18px] text-outline">sms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+            "Hi Priya, ResolveTrip detected your AI-310 delay. We've shifted your chauffeur pickup to 21:15 IST at Gate 4. Your dinner has been rebooked for private suite dining at The St. Regis at 22:15. Your hotel room is secured. Tap to review."
+          </p>
+</div>
+<!-- Blacklane & Hotel API Hook -->
+<div class="p-space-md rounded-lg bg-surface-container-low flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm font-semibold text-secondary">Vendor Dispatch Hook (Blacklane &amp; St. Regis)</span>
+<span class="material-symbols-outlined text-[18px] text-outline">api</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-data-mono text-data-mono">
+            POST /v2/reservations/BLK-4912/reschedule { pickup_time: "2024-10-18T21:15:00+05:30", note: "Flight AI-310 delay" }<br/>
+            POST /v1/hotels/STR-9811/room-service { delivery_time: "22:15", menu: "San-Qi Signature" }
+          </p>
+</div>
+</div>
+<!-- Action Confirmation Bar -->
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span>
+<span>Logged under TMC Agent: <strong>Sarah Jenkins (Horizon Travel Ops)</strong></span>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-space-md py-2.5 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md" onclick="switchTab('options')">
+            Discard &amp; Choose Other
+          </button>
+<button class="flex-1 sm:flex-none px-space-lg py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md transition-all" id="btn-apply-plan" onclick="applyRecoveryPlan()">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+            Confirm &amp; Apply Working Itinerary
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 6: DISRUPTIONS & CASES TABLE -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-cases">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Organization Disruption Cases</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">All active and resolved travel disruption cases across worldwide operations.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center bg-surface-container-lowest rounded-lg px-space-md py-1.5 shadow-xs">
+<span class="material-symbols-outlined text-outline text-[18px] mr-1">filter_list</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Filter by Severity: All (14)</span>
+</div>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low rounded-lg">
+<tr>
+<th class="p-space-sm">Case ID</th>
+<th class="p-space-sm">Traveler &amp; Company</th>
+<th class="p-space-sm">Route &amp; Flight</th>
+<th class="p-space-sm">Disruption Type</th>
+<th class="p-space-sm">Severity</th>
+<th class="p-space-sm">Assigned Agent</th>
+<th class="p-space-sm">Status</th>
+<th class="p-space-sm text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<!-- Priya Sharma Case -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-data-mono font-bold text-primary">#CAS-8921</td>
+<td class="p-space-sm">
+<span class="font-semibold block text-on-surface">Priya Sharma</span>
+<span class="text-outline text-label-sm">Horizon Corp (VIP Tier 1)</span>
+</td>
+<td class="p-space-sm font-data-mono">DEL → BOM (AI-310)</td>
+<td class="p-space-sm">Inbound Turn Delay (+135m)</td>
+<td class="p-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">URGENT</span>
+</td>
+<td class="p-space-sm">Sarah Jenkins</td>
+<td class="p-space-sm" id="table-status-8921">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold">Triage Open</span>
+</td>
+<td class="p-space-sm text-right">
+<button class="px-space-sm py-1 rounded bg-primary text-on-primary text-label-sm font-label-sm hover:bg-primary-container" onclick="switchTab('itinerary')">
+                Open Case
+              </button>
+</td>
+</tr>
+<!-- David Chen Case -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-data-mono font-bold text-primary">#CAS-7410</td>
+<td class="p-space-sm">
+<span class="font-semibold block text-on-surface">David Chen</span>
+<span class="text-outline text-label-sm">Horizon Corp (Director BD)</span>
+</td>
+<td class="p-space-sm font-data-mono">LHR → JFK (BA-142)</td>
+<td class="p-space-sm">Dense Fog Holding (+45m)</td>
+<td class="p-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-semibold">AT RISK</span>
+</td>
+<td class="p-space-sm">Mark Rodriguez</td>
+<td class="p-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold">Auto-Tracking</span>
+</td>
+<td class="p-space-sm text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-surface-container-high">
+                Review
+              </button>
+</td>
+</tr>
+<!-- Helena Vance Case -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="p-space-sm font-data-mono font-bold text-primary">#CAS-6392</td>
+<td class="p-space-sm">
+<span class="font-semibold block text-on-surface">Helena Vance</span>
+<span class="text-outline text-label-sm">Horizon Corp (CFO)</span>
+</td>
+<td class="p-space-sm font-data-mono">FRA → SIN (LH-400)</td>
+<td class="p-space-sm">Gate Terminal Change</td>
+<td class="p-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">CONFIRMED</span>
+</td>
+<td class="p-space-sm">Auto-Engine</td>
+<td class="p-space-sm">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-semibold">Resolved</span>
+</td>
+<td class="p-space-sm text-right">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-surface-container-high">
+                Log
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 7: TRAVELERS DIRECTORY -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-travelers">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Corporate Travelers Roster</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Active business travelers with VIP policies, emergency contacts, and active flight trackers.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+          Add Traveler
+        </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+<!-- Traveler Card 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Priya Sharma executive portrait, friendly smile, clean studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJkzZF_wQq08-CM-Tm_0nS-Ixh37s627XICVRl6XmVjZ9qeSetJueYrTN8Osx3wMJPDdU9K2A63Fk56mTStuluUHl5Jx52CL5a8IZL9fyhk2MRbvtucb13zXr-b8K8pr9j3Osh7f5BZoQ5iOsMxRRv05yLmRthWMOBawirsnND8ZtfvVAb33AmX8hA72jzj8Tg_AorGol7JftGwvqIyagZcQ-Xmno8ms2c5CRK5d6n"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Priya Sharma</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">VIP</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">VP Technology</span>
+<span class="font-data-mono text-data-mono text-outline">EMP-90214</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Current Trip:</span>
+<span class="font-bold text-error">RT-8921 (BOM Delayed)</span>
+</div>
+<div class="flex justify-between">
+<span>Emergency Contact:</span>
+<span>+91 98200 11223 (Raj Sharma)</span>
+</div>
+<div class="flex justify-between">
+<span>Rebooking Limit:</span>
+<span>Up to $2,500 Auto-Approval</span>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md" onclick="switchTab('itinerary')">
+          View Active Itinerary
+        </button>
+</div>
+<!-- Traveler Card 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest shrink-0 flex items-center justify-center text-on-surface font-bold text-headline-sm">
+            DC
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">David Chen</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded-full bg-surface-container-high text-on-surface font-semibold">Tier 2</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Director Business Development</span>
+<span class="font-data-mono text-data-mono text-outline">EMP-78401</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Current Trip:</span>
+<span class="font-bold text-on-surface">RT-7410 (LHR-JFK In-Flight)</span>
+</div>
+<div class="flex justify-between">
+<span>Emergency Contact:</span>
+<span>+1 415 882 1099</span>
+</div>
+<div class="flex justify-between">
+<span>Rebooking Limit:</span>
+<span>Up to $1,000 Auto-Approval</span>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md">
+          View Active Itinerary
+        </button>
+</div>
+<!-- Traveler Card 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest shrink-0 flex items-center justify-center text-on-surface font-bold text-headline-sm">
+            HV
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Helena Vance</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">VIP</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Chief Financial Officer</span>
+<span class="font-data-mono text-data-mono text-outline">EMP-10041</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex justify-between">
+<span>Current Trip:</span>
+<span class="font-bold text-secondary">RT-6392 (SIN Safe Arrival)</span>
+</div>
+<div class="flex justify-between">
+<span>Emergency Contact:</span>
+<span>+44 20 7946 0192</span>
+</div>
+<div class="flex justify-between">
+<span>Rebooking Limit:</span>
+<span>Executive Unlimited</span>
+</div>
+</div>
+<button class="mt-space-md w-full py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md">
+          View Active Itinerary
+        </button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- TAB 8: OPERATIONAL REPORTS & ANALYTICS -->
+<!-- ========================================================================= -->
+<div class="tab-panel hidden flex flex-col gap-space-lg" id="panel-reports">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<span class="font-headline-md text-headline-md text-on-surface">Operational Reports &amp; Recovery ROI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Quantitative telemetry on disruption causation, SLA time, and preserved vendor spend.</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Period:</span>
+<span class="font-label-md text-label-md px-space-sm py-1 rounded bg-surface-container-high text-on-surface">Last 30 Days</span>
+</div>
+</div>
+<!-- Charts Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+<!-- Chart 1: Disruptions by Cause (Donut / Bar) -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Disruption Causes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mb-space-md">Primary origins of traveler delays</span>
+<div class="flex flex-col gap-space-sm">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>Inbound Aircraft Turn / ATC</span>
+<span class="font-data-mono font-bold">48%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 48%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>Weather &amp; Atmospheric Fog</span>
+<span class="font-data-mono font-bold">32%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container" style="width: 32%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>Technical &amp; Maintenance</span>
+<span class="font-data-mono font-bold">14%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary" style="width: 14%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span>Crew Time-Out / Industrial</span>
+<span class="font-data-mono font-bold">6%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline" style="width: 6%"></div>
+</div>
+</div>
+</div>
+</div>
+<span class="mt-space-md text-label-sm text-outline">Derived from 420 international flight legs</span>
+</div>
+<!-- Chart 2: Resolution Speed Distribution -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Triage Resolution Time</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mb-space-md">Speed from alert to confirmed plan</span>
+<!-- Inline Bar Histogram SVG -->
+<div class="h-32 w-full flex items-end justify-between gap-2 pt-space-md">
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-primary rounded-t" style="height: 80%"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">&lt;10m</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-primary rounded-t" style="height: 100%"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10-20m</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container-highest rounded-t" style="height: 45%"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">20-30m</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-1">
+<div class="w-full bg-surface-container-highest rounded-t" style="height: 20%"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">&gt;30m</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-sm rounded bg-surface-container-low flex justify-between items-center text-body-sm">
+<span>Median Resolution:</span>
+<span class="font-data-mono font-bold text-secondary">14.6 minutes</span>
+</div>
+</div>
+<!-- ROI & Preserved Spend -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Preserved Spend &amp; ROI</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mb-space-md">Prevented no-show fees &amp; hotel re-bills</span>
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">Total Spend Protected (30d)</span>
+<span class="font-headline-xl text-headline-xl text-secondary font-bold">$148,250 USD</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-1 text-body-sm">
+<div class="flex justify-between">
+<span>Chauffeur No-Show Saves:</span>
+<span class="font-data-mono font-semibold">$34,800</span>
+</div>
+<div class="flex justify-between">
+<span>Hotel Penalty Waivers:</span>
+<span class="font-data-mono font-semibold">$72,450</span>
+</div>
+<div class="flex justify-between">
+<span>Airline Same-Day Waiver Claims:</span>
+<span class="font-data-mono font-semibold">$41,000</span>
+</div>
+</div>
+</div>
+</div>
+<span class="mt-space-md text-label-sm text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+          ROI Multiplier: 11.4x of SaaS License Fee
+        </span>
+</div>
+</div>
+</div>
+<!-- Interactive State Engine JS Script -->
+<script>
+    let activeScenarioState = 'mumbai_arrival'; // 'mumbai_arrival' or 'mumbai_departure'
+    let currentSelectedPlan = 'A';
+
+    function switchTab(tabKey) {
+      // Hide all panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => p.classList.add('hidden'));
+
+      // Deactivate all tab buttons
+      const buttons = document.querySelectorAll('.ws-tab');
+      buttons.forEach(b => {
+        b.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'active');
+        b.classList.add('text-on-surface-variant');
+      });
+
+      // Show target panel
+      const targetPanel = document.getElementById('panel-' + tabKey);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+
+      // Activate target tab button
+      const targetBtn = document.getElementById('tab-' + tabKey);
+      if (targetBtn) {
+        targetBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'active');
+        targetBtn.classList.remove('text-on-surface-variant');
+      }
+    }
+
+    function inspectPlan(planKey) {
+      currentSelectedPlan = planKey;
+      const titleElem = document.getElementById('inspected-plan-title');
+      if (planKey === 'A') {
+        titleElem.textContent = 'Option A: Balanced Concierge Reschedule (Recommended)';
+      } else if (planKey === 'B') {
+        titleElem.textContent = 'Option B: On-Demand Airport Taxi Switch (Fastest)';
+      } else {
+        titleElem.textContent = 'Option C: Shared Shuttle & Dinner Credit (Zero Cost)';
+      }
+      switchTab('detail');
+    }
+
+    function applyRecoveryPlan() {
+      const applyBtn = document.getElementById('btn-apply-plan');
+      applyBtn.disabled = true;
+      applyBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span> Committing Plan...';
+
+      setTimeout(() => {
+        applyBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done_all</span> Applied & Dispatched!';
+        applyBtn.classList.remove('bg-primary');
+        applyBtn.classList.add('bg-secondary');
+
+        // Update status in case table
+        const caseStatus = document.getElementById('table-status-8921');
+        if (caseStatus) {
+          caseStatus.innerHTML = '<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">Resolved (Plan ' + currentSelectedPlan + ')</span>';
+        }
+
+        showToast('Itinerary Protected', 'Plan ' + currentSelectedPlan + ' has been applied. Traveler push notifications & Blacklane dispatch hooks triggered.');
+      }, 700);
+    }
+
+    function sortOptions(criteria) {
+      const btnRec = document.getElementById('sort-rec');
+      const btnCost = document.getElementById('sort-cost');
+      const btnSpd = document.getElementById('sort-spd');
+
+      btnRec.className = 'px-space-sm py-1.5 rounded-lg text-label-sm font-label-sm ' + (criteria === 'recommended' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface');
+      btnCost.className = 'px-space-sm py-1.5 rounded-lg text-label-sm font-label-sm ' + (criteria === 'cost' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface');
+      btnSpd.className = 'px-space-sm py-1.5 rounded-lg text-label-sm font-label-sm ' + (criteria === 'speed' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface');
+
+      const container = document.getElementById('options-container');
+      const cardA = document.getElementById('card-option-a');
+      const cardB = document.getElementById('card-option-b');
+      const cardC = document.getElementById('card-option-c');
+
+      if (criteria === 'cost') {
+        // C (0) -> A (+650) -> B (+1800)
+        container.appendChild(cardC);
+        container.appendChild(cardA);
+        container.appendChild(cardB);
+      } else if (criteria === 'speed') {
+        // B (Instant Taxi) -> A -> C
+        container.appendChild(cardB);
+        container.appendChild(cardA);
+        container.appendChild(cardC);
+      } else {
+        // A -> B -> C
+        container.appendChild(cardA);
+        container.appendChild(cardB);
+        container.appendChild(cardC);
+      }
+
+      showToast('Sort Applied', 'Recovery options re-ordered by ' + criteria);
+    }
+
+    function toggleScenarioAlternative() {
+      const label = document.getElementById('scenario-toggle-label');
+      if (activeScenarioState === 'mumbai_arrival') {
+        activeScenarioState = 'mumbai_departure';
+        label.textContent = 'Switch to Arrival Scenario';
+        showToast('Scenario Toggled', 'Loaded departure storm recovery scenario (BOM to LHR).');
+      } else {
+        activeScenarioState = 'mumbai_arrival';
+        label.textContent = 'Switch to Departure Scenario';
+        showToast('Scenario Toggled', 'Loaded arrival delay recovery scenario (DEL to BOM AI-310).');
+      }
+    }
+
+    function resetWorkspaceDemoState() {
+      const applyBtn = document.getElementById('btn-apply-plan');
+      if (applyBtn) {
+        applyBtn.disabled = false;
+        applyBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> Confirm & Apply Working Itinerary';
+        applyBtn.className = 'flex-1 sm:flex-none px-space-lg py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-md transition-all';
+      }
+
+      const caseStatus = document.getElementById('table-status-8921');
+      if (caseStatus) {
+        caseStatus.innerHTML = '<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold">Triage Open</span>';
+      }
+
+      switchTab('overview');
+      showToast('State Reset', 'Mock disruption workspace reverted to baseline DEL-BOM delay state.');
+    }
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('demo-toast');
+      const titleElem = document.getElementById('toast-title');
+      const bodyElem = document.getElementById('toast-body');
+
+      if (toast && titleElem && bodyElem) {
+        titleElem.textContent = title;
+        bodyElem.textContent = msg;
+        toast.classList.remove('hidden');
+
+        setTimeout(() => {
+          hideToast();
+        }, 5000);
+      }
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('demo-toast');
+      if (toast) {
+        toast.classList.add('hidden');
+      }
+    }
+  </script>
+</div></main></div></body></html>

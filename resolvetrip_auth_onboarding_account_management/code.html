@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-container": "#fefcff", "error-container": "#ffdad6", "background": "#faf8ff", "primary-container": "#007bb9", "on-surface-variant": "#3f4850", "primary-fixed-dim": "#93ccff", "on-error-container": "#93000a", "secondary": "#006a61", "surface-bright": "#faf8ff", "outline-variant": "#bfc7d2", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "on-primary-fixed-variant": "#004b73", "on-background": "#131b2e", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#005049", "surface-tint": "#006398", "on-secondary-fixed": "#00201d", "error": "#ba1a1a", "on-primary": "#ffffff", "on-secondary-container": "#006f66", "primary": "#006194", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#6bd8cb", "surface-container-lowest": "#ffffff", "tertiary-container": "#316bf3", "secondary-fixed": "#89f5e7", "on-surface": "#131b2e", "surface-container-high": "#e2e7ff", "surface-container": "#eaedff", "secondary-container": "#86f2e4", "surface-dim": "#d2d9f4", "inverse-surface": "#283044", "tertiary-fixed": "#dbe1ff", "surface-container-highest": "#dae2fd", "tertiary-fixed-dim": "#b4c5ff", "primary-fixed": "#cce5ff", "outline": "#707881", "on-tertiary-fixed-variant": "#003ea8", "on-primary-container": "#fdfcff", "inverse-on-surface": "#eef0ff", "surface": "#faf8ff", "on-tertiary-fixed": "#00174b", "on-primary-fixed": "#001d31", "inverse-primary": "#93ccff", "surface-variant": "dae2fd", "tertiary": "#0051d5" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "margin-lg": "2rem", "space-sm": "0.5rem", "margin-md": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "1rem", "gutter-md": "1.5rem", "space-xs": "0.25rem", "gutter-lg": "1.5rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "data-mono": ["JetBrains Mono"], "label-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-lg-mobile": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><main class="w-full min-h-screen flex items-center justify-center p-space-md bg-surface"><div class="flex flex-col w-full max-w-7xl mx-auto space-y-8 pb-16">
+<!-- Operational System Status & Module Switcher -->
+<section class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col gap-5">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-2xl">flight_takeoff</span>
+</div>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface">ResolveTrip</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full uppercase tracking-wider">Mission-Critical Console v4.2</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Disruption Recovery &amp; Travel Operations Management Suite</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 text-on-surface-variant bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-secondary">NDC &amp; GDS Cluster: Operational</span>
+<span class="text-outline-variant">|</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">24ms Latency</span>
+</div>
+</div>
+<!-- Navigation / View Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-surface-container-high scrollbar-none">
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-primary text-on-primary shadow-sm whitespace-nowrap" id="tab-signin" onclick="switchView('signin')">
+<span class="material-symbols-outlined text-sm">login</span> Sign In
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-signup" onclick="switchView('signup')">
+<span class="material-symbols-outlined text-sm">person_add</span> Sign Up
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-forgot" onclick="switchView('forgot')">
+<span class="material-symbols-outlined text-sm">lock_reset</span> Reset Access
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-verify" onclick="switchView('verify')">
+<span class="material-symbols-outlined text-sm">mark_email_read</span> Verification
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-onboarding" onclick="switchView('onboarding')">
+<span class="material-symbols-outlined text-sm">rocket_launch</span> Org Onboarding (4-Step)
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-profile" onclick="switchView('profile')">
+<span class="material-symbols-outlined text-sm">account_circle</span> Agent Profile
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-orgadmin" onclick="switchView('orgadmin')">
+<span class="material-symbols-outlined text-sm">corporate_fare</span> Org &amp; Tokens
+      </button>
+<button class="tab-btn px-4 py-2 font-label-lg text-label-lg rounded-lg transition-all flex items-center gap-2 bg-surface-container-low text-on-surface-variant hover:text-on-surface whitespace-nowrap" id="tab-errors" onclick="switchView('errors')">
+<span class="material-symbols-outlined text-sm">warning</span> Access Exception Simulator
+      </button>
+</div>
+</section>
+<!-- VIEW 1: SIGN IN -->
+<section class="view-panel transition-all duration-300" id="view-signin">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+<div class="lg:col-span-6 bg-surface-container-lowest p-8 md:p-10 rounded-xl shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-md text-label-md tracking-wider uppercase text-primary">High-Assurance Portal</span>
+<span class="font-data-mono text-data-mono bg-surface-container px-2 py-1 rounded text-on-surface-variant">ENV: PROD-EU1</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Agent Workspace Sign In</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-6">Authenticate to access real-time flight grounding queues and passenger re-accommodation.</p>
+<form class="space-y-4" id="signin-form" onsubmit="event.preventDefault(); handleSignInSubmit();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Corporate Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant">alternate_email</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-10 pr-3 py-2 rounded-lg bg-surface-container-low focus:bg-surface-container-lowest outline-none focus:ring-2 focus:ring-primary/40 transition" id="signin-email" placeholder="name@tmc-domain.com" required="" type="email" value="sarah.jenkins@horizontravel.com"/>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="block font-label-md text-label-md text-on-surface">Security Credential / Password</label>
+<button class="font-label-sm text-label-sm text-primary hover:underline" onclick="switchView('forgot')" type="button">Forgot password?</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant">key</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md pl-10 pr-10 py-2 rounded-lg bg-surface-container-low focus:bg-surface-container-lowest outline-none focus:ring-2 focus:ring-primary/40 transition" id="signin-password" placeholder="Enter your passphrase" required="" type="password" value="••••••••••••"/>
+<button class="absolute right-3 top-2.5 text-on-surface-variant hover:text-on-surface" onclick="togglePasswordVisibility('signin-password', 'signin-eye-icon')" type="button">
+<span class="material-symbols-outlined text-lg" id="signin-eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center space-x-2 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Keep console session active (12h)</span>
+</label>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified_user</span> FIPS 140-3
+              </span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-2.5 rounded-lg shadow-sm transition flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-lg">verified</span>
+<span>Authorize &amp; Access Queue</span>
+</button>
+</form>
+<div class="relative my-6 text-center">
+<div class="absolute inset-0 flex items-center"><div class="w-full bg-surface-container-high h-px"></div></div>
+<span class="relative bg-surface-container-lowest px-3 font-label-sm text-label-sm uppercase text-on-surface-variant">Or Corporate Federation SSO</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button class="bg-surface-container-low hover:bg-surface-container-high p-2 rounded-lg text-center transition flex flex-col items-center justify-center gap-1" onclick="simulateSSO('Okta')">
+<span class="material-symbols-outlined text-primary text-xl">security</span>
+<span class="font-label-sm text-label-sm text-on-surface">Okta SSO</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container-high p-2 rounded-lg text-center transition flex flex-col items-center justify-center gap-1" onclick="simulateSSO('Azure AD')">
+<span class="material-symbols-outlined text-tertiary text-xl">cloud_sync</span>
+<span class="font-label-sm text-label-sm text-on-surface">Azure AD</span>
+</button>
+<button class="bg-surface-container-low hover:bg-surface-container-high p-2 rounded-lg text-center transition flex flex-col items-center justify-center gap-1" onclick="simulateSSO('Google Workspace')">
+<span class="material-symbols-outlined text-secondary text-xl">domain_verification</span>
+<span class="font-label-sm text-label-sm text-on-surface">Workspace</span>
+</button>
+</div>
+</div>
+<div class="mt-8 pt-4 bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
+<div>
+<div class="font-label-md text-label-md text-on-surface">Rapid Evaluation Mode</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Instant load with pre-configured triage data</div>
+</div>
+<button class="bg-secondary text-on-secondary hover:opacity-90 font-label-md text-label-md px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition" onclick="quickDemoSignIn()">
+<span class="material-symbols-outlined text-base">bolt</span> Demo Agent
+          </button>
+</div>
+</div>
+<div class="lg:col-span-6 bg-surface-container p-8 rounded-xl flex flex-col justify-between relative overflow-hidden">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-error text-on-error font-label-sm text-label-sm px-2 py-0.5 rounded uppercase font-bold">Active Weather Grounding</span>
+<span class="text-on-surface-variant font-data-mono text-data-mono">ORD / JFK Surge</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Live Disruption Radar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Currently orchestrating auto-reroutes for 1,482 corporate travelers across 3 GDS platforms.</p>
+<div class="mt-6 space-y-3">
+<div class="bg-surface-container-lowest p-3.5 rounded-lg shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-bold">UA</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">UA 412 · ORD → LHR</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Cancelled (Severe Squall Line)</div>
+</div>
+</div>
+<span class="font-data-mono text-data-mono text-error font-bold">48 Pax at Risk</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-lg shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-bold">BA</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">BA 178 · JFK → FRA</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Slot Delay +180m · Missed Connections</div>
+</div>
+</div>
+<span class="font-data-mono text-data-mono text-tertiary font-bold">29 Protections Built</span>
+</div>
+</div>
+</div>
+<div class="mt-8 rounded-lg overflow-hidden relative h-48 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Aerospace operations room with dynamic flight tracking maps glowing in muted blue and slate monitors showing international rebooking radar and telemetric passenger manifests" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTTUEmU3MdrjLhRW7qJzjkwliaAHVqJnr8bPcfaR6aQ-YuxHqkOqSp8q49kveGSau0zIp0ekaTuHOT_zrdOc2pvlzl2tWImRg6MnwNvTDjrCd0m5D9aSX1cK8wXlnYSAiDZBonJIsqKM_u2KA6Uk6gaoXBzSEKxLpgg-EaSP2y9QFJ5puVM0u0LyHLmv-Z7cjcSoy5huRLfiw_89crozAAMfmSSDF0bn3084lI3fMD"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 to-transparent p-4 flex flex-col justify-end text-inverse-on-surface">
+<div class="font-label-md text-label-md uppercase tracking-wider text-primary-fixed-dim">SLA Watchdog</div>
+<div class="font-headline-sm text-headline-sm">99.4% VIP Passenger Continuity Preserved</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 2: SIGN UP -->
+<section class="view-panel hidden transition-all duration-300" id="view-signup">
+<div class="bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-md max-w-3xl mx-auto">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">TMC &amp; Enterprise Procurement</span>
+<span class="font-data-mono text-data-mono text-on-surface-variant">Step 1 of 2</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Establish Your Corporate Workspace</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-8">Deploy automated travel re-accommodation across your corporate rosters and global agent teams.</p>
+<form class="space-y-5" id="signup-form" onsubmit="event.preventDefault(); handleSignUpSubmit();">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Full Operator Name</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition" id="signup-name" placeholder="Capt. Sarah Jenkins" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Corporate Work Email</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition" id="signup-email" placeholder="s.jenkins@horizontravel.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Organization / TMC Legal Entity</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition" id="signup-org" placeholder="Horizon Corporate Travel Global Inc." required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Primary Operational Cluster</label>
+<select class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition">
+<option>Asia / Pacific (UTC+05:30 IST Hub)</option>
+<option>North America (UTC-05:00 EST Hub)</option>
+<option>Europe / Middle East (UTC+00:00 GMT Hub)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Master Password</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 pr-10 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition" id="signup-password" oninput="calculatePasswordStrength(this.value)" placeholder="Minimum 10 characters, symbol &amp; number" required="" type="password"/>
+<button class="absolute right-3 top-2.5 text-on-surface-variant hover:text-on-surface" onclick="togglePasswordVisibility('signup-password', 'signup-eye-icon')" type="button">
+<span class="material-symbols-outlined text-lg" id="signup-eye-icon">visibility</span>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="mt-2 space-y-1">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Security Complexity Score</span>
+<span class="text-error font-medium" id="pwd-strength-label">Insufficient</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full w-1/4 transition-all duration-300" id="pwd-strength-bar"></div>
+</div>
+</div>
+</div>
+<div class="space-y-2 pt-2">
+<label class="flex items-start space-x-2.5 cursor-pointer">
+<input class="w-4 h-4 mt-0.5 rounded text-primary focus:ring-0 accent-primary cursor-pointer" required="" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">I agree to ResolveTrip's Enterprise SLA, Master Subscription Terms, and GDS Fair Usage Data Policies.</span>
+</label>
+<label class="flex items-start space-x-2.5 cursor-pointer">
+<input checked="" class="w-4 h-4 mt-0.5 rounded text-primary focus:ring-0 accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Provision instant sandbox test environments with simulated Amadeus, Sabre, and Travelport feeds.</span>
+</label>
+</div>
+<div class="pt-4 flex flex-col sm:flex-row items-center gap-3">
+<button class="w-full sm:w-auto flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-3 rounded-lg shadow-sm transition flex items-center justify-center gap-2" type="submit">
+<span>Register &amp; Request Verification</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto px-6 py-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg rounded-lg transition" onclick="switchView('signin')" type="button">
+            Back to Sign In
+          </button>
+</div>
+</form>
+</div>
+</section>
+<!-- VIEW 3: FORGOT / RESET PASSWORD -->
+<section class="view-panel hidden transition-all duration-300" id="view-forgot">
+<div class="max-w-xl mx-auto bg-surface-container-lowest p-8 md:p-10 rounded-xl shadow-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined text-2xl">lock_reset</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Emergency Key Reset</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-6">Recover high-assurance operator access via encrypted email magic link or enterprise hardware key.</p>
+<div class="hidden mb-6 p-4 rounded-lg bg-secondary-container text-on-secondary-container" id="reset-alert">
+<div class="flex items-center space-x-2 font-label-md text-label-md font-semibold">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span>Authentication Magic Link Dispatched</span>
+</div>
+<p class="font-body-sm text-body-sm mt-1">An expedited token has been transmitted to <span class="font-data-mono font-bold" id="reset-target-email">sarah.jenkins@horizontravel.com</span>. Valid for 15 minutes.</p>
+</div>
+<form class="space-y-4" id="forgot-form" onsubmit="event.preventDefault(); triggerPasswordReset();">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Registered Operator Email</label>
+<input class="w-full bg-surface-container-low focus:bg-surface-container-lowest text-on-surface font-body-md text-body-md px-3.5 py-2 rounded-lg outline-none focus:ring-2 focus:ring-primary/40 transition" id="forgot-email" required="" type="email" value="sarah.jenkins@horizontravel.com"/>
+</div>
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg py-2.5 rounded-lg shadow-sm transition flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-base">outgoing_mail</span> Dispatch Reset Authorization
+        </button>
+</form>
+<!-- Subform: Set New Password Interactive Simulated Panel -->
+<div class="mt-8 pt-6 border-t border-surface-container-high">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface font-bold">Fast-Forward: Simulate Token Verification</span>
+<span class="bg-surface-container font-label-sm text-label-sm px-2 py-0.5 rounded text-on-surface-variant">Sandbox Tool</span>
+</div>
+<div class="space-y-3 p-4 bg-surface-container-low rounded-lg">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1">New Operator Passphrase</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-3 py-1.5 rounded outline-none" id="reset-new-pass" type="password" value="Proteus#2025Alpha!"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface mb-1">Confirm New Passphrase</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-3 py-1.5 rounded outline-none" id="reset-confirm-pass" type="password" value="Proteus#2025Alpha!"/>
+</div>
+<button class="w-full bg-secondary text-on-secondary hover:opacity-90 font-label-sm text-label-sm py-2 rounded font-semibold transition" onclick="commitNewPassword()">
+            Apply New Passphrase &amp; Re-authenticate
+          </button>
+</div>
+</div>
+<div class="mt-6 text-center">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center gap-1 mx-auto" onclick="switchView('signin')">
+<span class="material-symbols-outlined text-sm">arrow_back</span> Return to Sign In Console
+        </button>
+</div>
+</div>
+</section>
+<!-- VIEW 4: EMAIL VERIFICATION -->
+<section class="view-panel hidden transition-all duration-300" id="view-verify">
+<div class="max-w-xl mx-auto bg-surface-container-lowest p-8 md:p-12 rounded-xl shadow-md text-center">
+<div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center text-primary mx-auto mb-4">
+<span class="material-symbols-outlined text-3xl">mark_email_read</span>
+</div>
+<span class="bg-surface-container font-label-sm text-label-sm px-3 py-1 rounded-full text-on-surface-variant uppercase tracking-wider">Two-Way Handshake Required</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-3">Awaiting Email Authorization</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 mb-6">
+        A cryptographically signed link has been dispatched to:
+      </p>
+<div class="inline-flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-lg font-data-mono text-data-mono text-primary font-semibold mb-6">
+<span class="material-symbols-outlined text-base">mail</span>
+<span>sarah.jenkins@horizontravel.com</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm mx-auto mb-8">
+        Corporate travel security regulations require verifying your domain association before binding GDS ticketer credentials.
+      </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+<button class="w-full sm:w-auto px-5 py-2.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg transition flex items-center justify-center gap-2" id="resend-btn" onclick="resendCodeTimer()">
+<span class="material-symbols-outlined text-base">timer</span>
+<span id="countdown-text">Resend Code (59s)</span>
+</button>
+<button class="w-full sm:w-auto px-6 py-2.5 bg-secondary text-on-secondary hover:opacity-90 font-label-md text-label-md rounded-lg transition flex items-center justify-center gap-2 shadow-sm" onclick="simulateVerificationSuccess()">
+<span class="material-symbols-outlined text-base">task_alt</span>
+<span>Simulate Instant Verify</span>
+</button>
+</div>
+<div class="mt-8 pt-6 border-t border-surface-container-high flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Need assistance with Okta Federation?</span>
+<a class="text-primary hover:underline" href="#" onclick="alert('Helpdesk ticket generated: #TMC-8819'); return false;">Contact TMC Support</a>
+</div>
+</div>
+</section>
+<!-- VIEW 5: 4-STEP ORGANIZATION ONBOARDING WIZARD -->
+<section class="view-panel hidden transition-all duration-300" id="view-onboarding">
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-10">
+<!-- Wizard Progress Stepper -->
+<div class="mb-10">
+<div class="flex items-center justify-between max-w-3xl mx-auto relative">
+<!-- Step 1 Indicator -->
+<div class="flex flex-col items-center relative z-10">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center transition" id="step-node-1" onclick="goToWizardStep(1)">1</button>
+<span class="font-label-sm text-label-sm mt-2 text-on-surface font-semibold">Org Profile</span>
+</div>
+<div class="flex-1 h-1 bg-surface-container-high -mt-6 mx-2 transition-all" id="step-bar-1"></div>
+<!-- Step 2 Indicator -->
+<div class="flex flex-col items-center relative z-10">
+<button class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center transition" id="step-node-2" onclick="goToWizardStep(2)">2</button>
+<span class="font-label-sm text-label-sm mt-2 text-on-surface-variant">Team &amp; Roles</span>
+</div>
+<div class="flex-1 h-1 bg-surface-container-high -mt-6 mx-2 transition-all" id="step-bar-2"></div>
+<!-- Step 3 Indicator -->
+<div class="flex flex-col items-center relative z-10">
+<button class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center transition" id="step-node-3" onclick="goToWizardStep(3)">3</button>
+<span class="font-label-sm text-label-sm mt-2 text-on-surface-variant">Algo Weights</span>
+</div>
+<div class="flex-1 h-1 bg-surface-container-high -mt-6 mx-2 transition-all" id="step-bar-3"></div>
+<!-- Step 4 Indicator -->
+<div class="flex flex-col items-center relative z-10">
+<button class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant font-bold flex items-center justify-center transition" id="step-node-4" onclick="goToWizardStep(4)">4</button>
+<span class="font-label-sm text-label-sm mt-2 text-on-surface-variant">Activation</span>
+</div>
+</div>
+</div>
+<!-- WIZARD STEP 1: ORGANIZATION PROFILE -->
+<div class="wizard-step-panel max-w-3xl mx-auto space-y-6" id="wizard-step-1">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Step 1: Organization Baseline &amp; Operational Scope</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure your corporate travel division profile and primary time anchors for flight disruption timelines.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Organization Structure Type</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-primary/40">
+<option selected="">Travel Management Company (TMC)</option>
+<option>Corporate Internal Travel Operations</option>
+<option>Airline Partner Operations Hub</option>
+<option>Global Dispatch &amp; Evacuation Concierge</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Active Global Agents / Seat Count</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-primary/40">
+<option>10 - 25 Triage Specialists</option>
+<option selected="">26 - 100 Triage Specialists (Tier 2)</option>
+<option>100+ Enterprise Multi-Regional</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Headquarters Base Country</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-primary/40">
+<option>United States (US)</option>
+<option selected="">India (IN)</option>
+<option>United Kingdom (UK)</option>
+<option>Singapore (SG)</option>
+<option>Germany (DE)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Primary Operational Timezone</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-primary/40">
+<option selected="">Asia/Kolkata (IST - UTC+05:30)</option>
+<option>Coordinated Universal Time (UTC)</option>
+<option>America/New_York (EST - UTC-05:00)</option>
+<option>Europe/London (GMT - UTC+00:00)</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-2xl">cloud_sync</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Auto-Sync IATA Airline Codes</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ResolveTrip pulls hourly schedule feeds for 420+ accredited carriers</div>
+</div>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary accent-primary" type="checkbox"/>
+</div>
+<div class="flex justify-end pt-4">
+<button class="px-6 py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-2 transition" onclick="goToWizardStep(2)">
+<span>Continue to Teammates &amp; Roles</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- WIZARD STEP 2: TEAMMATES & ROLES -->
+<div class="wizard-step-panel hidden max-w-3xl mx-auto space-y-6" id="wizard-step-2">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Step 2: Team Roster &amp; Permission Matrices</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Assign roles with granular re-booking thresholds and ticketing access.</p>
+</div>
+<button class="bg-surface-container-low hover:bg-surface-container-high px-3 py-1.5 rounded-lg font-label-sm text-label-sm text-on-surface flex items-center gap-1" onclick="addAgentRow()">
+<span class="material-symbols-outlined text-sm">add</span> Add Agent
+          </button>
+</div>
+<div class="space-y-3" id="agent-invite-list">
+<!-- Member 1 -->
+<div class="p-3.5 bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-bold text-sm">SJ</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Sarah Jenkins (You)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-data-mono">sarah.jenkins@horizontravel.com</div>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<span class="bg-primary text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded">Super Admin</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm">Unrestricted GDS Issue</span>
+</div>
+</div>
+<!-- Member 2 -->
+<div class="p-3.5 bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center font-bold text-sm">MK</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Marcus K.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-data-mono">m.kumar@horizontravel.com</div>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<select class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-2.5 py-1 rounded outline-none">
+<option selected="">Ops Lead (Approval &gt; $1,500)</option>
+<option>Travel Agent (Fast Re-accom)</option>
+<option>Read-Only Auditor</option>
+</select>
+</div>
+</div>
+<!-- Member 3 -->
+<div class="p-3.5 bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center font-bold text-sm">EL</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Elena Rostova</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant font-data-mono">e.rostova@horizontravel.com</div>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<select class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-2.5 py-1 rounded outline-none">
+<option>Ops Lead (Approval &gt; $1,500)</option>
+<option selected="">Travel Agent (Fast Re-accom)</option>
+<option>Read-Only Auditor</option>
+</select>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<button class="px-5 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface" onclick="goToWizardStep(1)">Back</button>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg" onclick="goToWizardStep(3)">Skip for Now</button>
+<button class="px-6 py-2 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-2" onclick="goToWizardStep(3)">
+<span>Next: Algorithm Weights</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- WIZARD STEP 3: RECOVERY ALGORITHM RANKING WEIGHTS -->
+<div class="wizard-step-panel hidden max-w-3xl mx-auto space-y-6" id="wizard-step-3">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Step 3: Disruption Engine Recovery Heuristics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Calibrate how ResolveTrip scores automated alternative flight solutions for stranded corporate travelers.</p>
+</div>
+<div class="space-y-5 bg-surface-container-low p-6 rounded-xl">
+<!-- Weight 1 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-base">payments</span> Minimize Extra Carrier Fare / Cost Delta
+              </span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold" id="val-cost">35%</span>
+</div>
+<input class="w-full accent-secondary cursor-pointer" max="100" min="0" oninput="document.getElementById('val-cost').innerText = this.value + '%'" type="range" value="35"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Penalizes ticket changes with expensive airline fare differentials.</p>
+</div>
+<!-- Weight 2 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-base">schedule</span> Prioritize Earliest Final Destination Arrival
+              </span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold" id="val-arrival">45%</span>
+</div>
+<input class="w-full accent-primary cursor-pointer" max="100" min="0" oninput="document.getElementById('val-arrival').innerText = this.value + '%'" type="range" value="45"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Favor itineraries that land the traveler within the closest window to their original itinerary.</p>
+</div>
+<!-- Weight 3 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-base">connecting_airports</span> Minimize Added Connections &amp; Layover Duration
+              </span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold" id="val-legs">60%</span>
+</div>
+<input class="w-full accent-tertiary cursor-pointer" max="100" min="0" oninput="document.getElementById('val-legs').innerText = this.value + '%'" type="range" value="60"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aggressively avoids converting non-stop itineraries into multiple layovers.</p>
+</div>
+<!-- Weight 4 -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-base">airline_seat_recline_extra</span> Maximize Traveler Comfort &amp; Cabin Class Parity
+              </span>
+<span class="font-data-mono text-data-mono text-on-surface font-bold" id="val-comfort">50%</span>
+</div>
+<input class="w-full accent-secondary cursor-pointer" max="100" min="0" oninput="document.getElementById('val-comfort').innerText = this.value + '%'" type="range" value="50"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Protects Business / Premium Economy seat classes before falling back to coach seating.</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-4">
+<button class="px-5 py-2 text-on-surface-variant font-label-md text-label-md hover:text-on-surface" onclick="goToWizardStep(2)">Back</button>
+<button class="px-6 py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-2" onclick="goToWizardStep(4)">
+<span>Apply Weights &amp; Finalize</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- WIZARD STEP 4: COMPLETION & WORKSPACE LAUNCH -->
+<div class="wizard-step-panel hidden max-w-2xl mx-auto text-center space-y-6 py-6" id="wizard-step-4">
+<div class="w-20 h-20 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mx-auto shadow-md">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<div>
+<span class="font-data-mono text-data-mono bg-surface-container px-3 py-1 rounded text-secondary font-bold">ORG-ID #RT-8849-HZ</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-3">Onboarding Complete!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mt-2">
+            Horizon Corporate Travel is successfully provisioned. Real-time PNR webhooks and GDS disruption triage modules are ready.
+          </p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl text-left font-data-mono text-data-mono space-y-2 text-xs">
+<div class="text-on-surface-variant flex justify-between"><span>GDS Pipeline:</span> <span class="text-secondary font-bold">Amadeus 1B Live · Sabre Connected</span></div>
+<div class="text-on-surface-variant flex justify-between"><span>Primary Timezone:</span> <span class="text-on-surface">Asia/Kolkata (UTC+05:30)</span></div>
+<div class="text-on-surface-variant flex justify-between"><span>Default SLA Alert Target:</span> <span class="text-on-surface">&lt; 15 Minutes Per Disrupted PNR</span></div>
+</div>
+<div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+<button class="w-full sm:w-auto px-8 py-3 bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg shadow transition flex items-center justify-center gap-2" onclick="launchWorkspaceNow()">
+<span class="material-symbols-outlined text-lg">flight_takeoff</span>
+<span>Launch Live Disruption Console</span>
+</button>
+<button class="w-full sm:w-auto px-6 py-3 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg rounded-lg transition" onclick="switchView('profile')">
+            Review Agent Profile
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 6: USER PROFILE & TRAVEL PREFERENCES -->
+<section class="view-panel hidden transition-all duration-300" id="view-profile">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Agent Identity Card -->
+<div class="lg:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-md space-y-6">
+<div class="flex items-center space-x-4">
+<div class="w-16 h-16 rounded-full bg-primary text-on-primary font-headline-md text-headline-md flex items-center justify-center shadow">
+            SJ
+          </div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Sarah Jenkins</h3>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-semibold">TMC Super Admin</span>
+<div class="font-data-mono text-data-mono text-on-surface-variant text-xs mt-1">ID: AG-4091-EU</div>
+</div>
+</div>
+<div class="space-y-3 pt-3 border-t border-surface-container-high">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Primary Email</span>
+<span class="font-data-mono text-on-surface text-xs font-semibold">sarah.j@horizontravel.com</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Corporate Cell</span>
+<span class="font-data-mono text-on-surface text-xs">+1 (555) 019-2834</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Security Clearance</span>
+<span class="text-secondary font-semibold flex items-center gap-1 text-xs">
+<span class="material-symbols-outlined text-xs">check_circle</span> Level 4 High-Assurance
+            </span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Assigned Shifts</span>
+<span class="text-on-surface text-xs font-semibold">Americas Day / Transatlantic</span>
+</div>
+</div>
+<!-- Active Logged In Sessions -->
+<div class="pt-4 border-t border-surface-container-high">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-md text-label-md text-on-surface">Active Console Sessions</span>
+<span class="font-data-mono text-data-mono text-xs text-secondary font-bold">2 Devices</span>
+</div>
+<div class="space-y-2">
+<div class="p-2.5 bg-surface-container-low rounded flex items-center justify-between text-xs">
+<div>
+<div class="font-semibold text-on-surface">MacBook Pro 16" · Chrome 124</div>
+<div class="text-on-surface-variant font-data-mono">London, UK · Current Session</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-2.5 bg-surface-container-low rounded flex items-center justify-between text-xs">
+<div>
+<div class="font-semibold text-on-surface">iPad Pro Ops Console · Safari</div>
+<div class="text-on-surface-variant font-data-mono">Active 42m ago</div>
+</div>
+<button class="text-error font-medium hover:underline" onclick="terminateSession(this)">Revoke</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Agent Settings & Preferences -->
+<div class="lg:col-span-8 bg-surface-container-lowest p-6 md:p-8 rounded-xl shadow-md space-y-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Operational &amp; Dispatch Preferences</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure emergency notification escalation routes and financial currency presentation.</p>
+</div>
+<!-- Notification Channels -->
+<div class="space-y-4">
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">notifications_active</span> Disruption Escalation Channels
+          </h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-primary">sms</span>
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">SMS Critical Alerts</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Push instantly when VIP flight cancellation is detected</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary">webhook</span>
+<input checked="" class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Slack / Ops Webhook</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Stream incident rebookings to #travel-war-room</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-tertiary">forward_to_inbox</span>
+<input class="w-4 h-4 rounded text-primary accent-primary" type="checkbox"/>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Digest Emails</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Consolidated shift summary sent every 8 hours</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial & Display Config -->
+<div class="space-y-4">
+<h3 class="font-label-lg text-label-lg text-on-surface font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">currency_exchange</span> Preferred Financial Unit &amp; Time
+          </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Operational Currency Display</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none" id="pref-currency">
+<option selected="" value="INR">INR ₹ (Indian Rupee - Corporate HQ)</option>
+<option value="USD">USD $ (United States Dollar)</option>
+<option value="EUR">EUR € (Euro - Transatlantic Operations)</option>
+<option value="GBP">GBP £ (British Pound)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Time Notation Standard</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-lg outline-none">
+<option selected="">24-Hour Military Format (18:45 UTC)</option>
+<option>12-Hour Local (06:45 PM EST)</option>
+</select>
+</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="px-6 py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-sm transition flex items-center gap-2" onclick="saveAgentPreferences()">
+<span class="material-symbols-outlined text-base">save</span>
+<span>Save Preferences</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 7: ORGANIZATION ADMIN & TEAM ADMIN -->
+<section class="view-panel hidden transition-all duration-300" id="view-orgadmin">
+<div class="space-y-8">
+<!-- Top Metrics & Seat Allocation -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="text-on-surface-variant font-label-sm text-label-sm uppercase">Active TMC Seats</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">28 <span class="font-body-md text-body-md text-on-surface-variant">/ 50 Allocated</span></div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full w-[56%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="text-on-surface-variant font-label-sm text-label-sm uppercase">GDS Monthly Queries</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">142.8k <span class="font-body-md text-body-md text-on-surface-variant">/ 250k</span></div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full w-[57%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="text-on-surface-variant font-label-sm text-label-sm uppercase">Auto-Rebooked PNRs</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-1">1,940</div>
+<div class="font-label-sm text-label-sm text-secondary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +18.4% this week
+          </div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm">
+<div class="text-on-surface-variant font-label-sm text-label-sm uppercase">Security Posture</div>
+<div class="font-headline-lg text-headline-lg text-secondary mt-1">Tier 1</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-2">Zero Trust &amp; SSO Enforced</div>
+</div>
+</div>
+<!-- API Key & GDS Integration Management -->
+<div class="bg-surface-container-lowest p-6 md:p-8 rounded-xl shadow-md space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">GDS &amp; NDC Provider Integration Pipeline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage secure API endpoints and booking tokens for direct ticketing re-issues.</p>
+</div>
+<button class="px-4 py-2 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-1.5 self-start" onclick="generateNewTokenModal()">
+<span class="material-symbols-outlined text-base">rotate_left</span> Generate New Token
+          </button>
+</div>
+<div class="space-y-3">
+<!-- Token 1 -->
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-primary text-2xl">api</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">Amadeus GDS Enterprise Sandbox</span>
+<span class="bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded">Active</span>
+</div>
+<div class="font-data-mono text-data-mono text-xs text-on-surface-variant mt-1">
+                  Token: <span class="bg-surface-container px-2 py-0.5 rounded">rt_live_amd_8f9024•••••••••••841</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3 text-xs text-on-surface-variant">
+<span>Expires: in 294 days</span>
+<button class="text-primary font-semibold hover:underline" onclick="copyTokenAlert()">Copy</button>
+<button class="text-error font-semibold hover:underline" onclick="revokeTokenAlert('Amadeus')">Revoke</button>
+</div>
+</div>
+<!-- Token 2 -->
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-tertiary text-2xl">flight</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">Sabre Mock / Disruption Feeds</span>
+<span class="bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded">Active</span>
+</div>
+<div class="font-data-mono text-data-mono text-xs text-on-surface-variant mt-1">
+                  Token: <span class="bg-surface-container px-2 py-0.5 rounded">rt_test_sbr_12a77b•••••••••••009</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3 text-xs text-on-surface-variant">
+<span>Expires: in 61 days</span>
+<button class="text-primary font-semibold hover:underline" onclick="copyTokenAlert()">Copy</button>
+<button class="text-error font-semibold hover:underline" onclick="revokeTokenAlert('Sabre Mock')">Revoke</button>
+</div>
+</div>
+<!-- Token 3 -->
+<div class="p-4 bg-surface-container-low rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined text-secondary text-2xl">hub</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold">Sabre NDC Direct Connect (IATA 17.2)</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded">Staging</span>
+</div>
+<div class="font-data-mono text-data-mono text-xs text-on-surface-variant mt-1">
+                  Token: <span class="bg-surface-container px-2 py-0.5 rounded">rt_ndc_cert_910bba•••••••••••622</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-3 text-xs text-on-surface-variant">
+<span>Expires: in 14 days</span>
+<button class="text-primary font-semibold hover:underline" onclick="copyTokenAlert()">Copy</button>
+<button class="text-error font-semibold hover:underline" onclick="revokeTokenAlert('Sabre NDC')">Revoke</button>
+</div>
+</div>
+</div>
+<!-- Security & Audit Trail -->
+<div class="pt-6 border-t border-surface-container-high">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-label-lg text-label-lg text-on-surface font-bold">Real-Time Security &amp; Compliance Audit Log</h4>
+<span class="font-data-mono text-data-mono text-xs text-on-surface-variant">ISO 27001 Verified</span>
+</div>
+<div class="bg-surface-container-low rounded-lg overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="text-on-surface-variant font-label-sm text-label-sm uppercase bg-surface-container">
+<tr>
+<th class="p-3">Timestamp (UTC)</th>
+<th class="p-3">Operator</th>
+<th class="p-3">Action Event</th>
+<th class="p-3">IP Address</th>
+<th class="p-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr>
+<td class="p-3 font-data-mono text-xs">2025-05-18 14:22:01</td>
+<td class="p-3 font-semibold">Sarah Jenkins</td>
+<td class="p-3">Re-accommodation algorithm weights modified</td>
+<td class="p-3 font-data-mono text-xs">194.22.10.82</td>
+<td class="p-3"><span class="text-secondary font-bold">Success</span></td>
+</tr>
+<tr>
+<td class="p-3 font-data-mono text-xs">2025-05-18 13:05:44</td>
+<td class="p-3 font-semibold">Marcus K.</td>
+<td class="p-3">Auto-reissued 14 PNRs on LH402 flight grounding</td>
+<td class="p-3 font-data-mono text-xs">194.22.10.88</td>
+<td class="p-3"><span class="text-secondary font-bold">Success</span></td>
+</tr>
+<tr>
+<td class="p-3 font-data-mono text-xs">2025-05-18 11:12:19</td>
+<td class="p-3 font-semibold">System Bot #3</td>
+<td class="p-3">Token handshake renewal (Sabre NDC)</td>
+<td class="p-3 font-data-mono text-xs">10.0.4.112</td>
+<td class="p-3"><span class="text-secondary font-bold">Success</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- VIEW 8: ACCESS EXCEPTION & SYSTEM ERROR SIMULATOR (404 / Session Expired / Unauthorized) -->
+<section class="view-panel hidden transition-all duration-300 space-y-8" id="view-errors">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Access State &amp; Error Recovery Previews</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Examine system edge states designed to guide operators back to mission uptime safely.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary transition" id="err-btn-404" onclick="previewErrorSubstate('404')">
+            404 Not Found
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface transition" id="err-btn-expired" onclick="previewErrorSubstate('expired')">
+            Session Expired (401)
+          </button>
+<button class="px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface transition" id="err-btn-unauthorized" onclick="previewErrorSubstate('unauthorized')">
+            Forbidden / RBAC (403)
+          </button>
+</div>
+</div>
+<!-- State 1: 404 Route Unreachable -->
+<div class="p-10 rounded-xl bg-surface-container-low text-center max-w-2xl mx-auto space-y-4" id="sub-err-404">
+<div class="w-16 h-16 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">wrong_location</span>
+</div>
+<span class="font-data-mono text-data-mono text-error font-bold tracking-widest uppercase">HTTP 404 // Flight Sector Lost</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">PNR or Route Not Found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto">
+          The requested flight disruption record, manifest ID, or triage console parameter does not exist in the current GDS cache partition.
+        </p>
+<div class="pt-4 flex justify-center gap-3">
+<button class="px-5 py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-2" onclick="switchView('signin')">
+<span class="material-symbols-outlined text-base">dashboard</span>
+<span>Return to Dispatch Hub</span>
+</button>
+<button class="px-5 py-2.5 bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg" onclick="alert('Diagnostic report #LOG-9402 transmitted to DevOps');">
+            Submit Trace Log
+          </button>
+</div>
+</div>
+<!-- State 2: Session Expired Modal Simulation -->
+<div class="hidden p-8 rounded-xl bg-surface-container-low text-center max-w-lg mx-auto space-y-4" id="sub-err-expired">
+<div class="w-16 h-16 rounded-full bg-error-container text-on-error-container flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">hourglass_disabled</span>
+</div>
+<span class="font-data-mono text-data-mono text-error font-bold uppercase">HTTP 401 // TTL Expired</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Console Session Invalidation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          In accordance with aviation security protocol, your high-assurance re-accommodation token timed out after 30 minutes of inactivity.
+        </p>
+<div class="p-3 bg-surface-container-lowest rounded-lg text-left text-xs font-data-mono text-on-surface-variant">
+<div>Operator: <span class="text-on-surface font-bold">sarah.jenkins@horizontravel.com</span></div>
+<div>Last Authenticated: <span class="text-on-surface">13:42 UTC</span></div>
+</div>
+<div class="pt-2">
+<button class="w-full py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg transition flex items-center justify-center gap-2" onclick="switchView('signin')">
+<span class="material-symbols-outlined text-base">lock_open</span>
+<span>Re-authenticate Credentials</span>
+</button>
+</div>
+</div>
+<!-- State 3: Forbidden / Access Denied (403) -->
+<div class="hidden p-8 rounded-xl bg-surface-container-low text-center max-w-lg mx-auto space-y-4" id="sub-err-unauthorized">
+<div class="w-16 h-16 rounded-full bg-error-container text-error flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">shield_locked</span>
+</div>
+<span class="font-data-mono text-data-mono text-error font-bold uppercase">HTTP 403 // RBAC Violation</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Insufficient GDS Ticketing Scope</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Your current operator profile holds <span class="font-semibold text-on-surface">Travel Agent</span> rights. Issuing unrestricted ticket overrides exceeding $1,500 requires <span class="font-semibold text-on-surface">Ops Lead</span> or Super Admin privilege.
+        </p>
+<div class="pt-2 flex flex-col gap-2">
+<button class="w-full py-2.5 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md rounded-lg transition" onclick="switchView('profile')">
+            Request Role Escalation from Sarah Jenkins
+          </button>
+<button class="w-full py-2.5 bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-label-md text-label-md rounded-lg transition" onclick="switchView('signin')">
+            Switch to Super Admin Account
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Modal: Token Creation Simulator -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-sm p-4" id="token-modal">
+<div class="bg-surface-container-lowest max-w-md w-full p-6 rounded-xl shadow-xl space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Provision New GDS Access Secret</h4>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeTokenModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Integration Name</label>
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3 py-2 rounded-lg outline-none" id="new-token-name" type="text" value="Sabre NDC Production Cluster 2"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Permission Scope</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md px-3 py-2 rounded-lg outline-none">
+<option>Full Re-issuance &amp; Ticketing (GDS 1B)</option>
+<option>Read-Only Flight Schedule Polling</option>
+<option>Passenger Manifest PNR Sync</option>
+</select>
+</div>
+<div class="pt-2 flex justify-end gap-2">
+<button class="px-4 py-2 bg-surface-container-low text-on-surface font-label-md text-label-md rounded-lg" onclick="closeTokenModal()">Cancel</button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-lg" onclick="confirmTokenCreate()">Generate Token</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // View Switcher logic
+  const views = ['signin', 'signup', 'forgot', 'verify', 'onboarding', 'profile', 'orgadmin', 'errors'];
+
+  function switchView(targetView) {
+    views.forEach(v => {
+      const panel = document.getElementById('view-' + v);
+      const tab = document.getElementById('tab-' + v);
+      if (panel) {
+        if (v === targetView) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      }
+      if (tab) {
+        if (v === targetView) {
+          tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        } else {
+          tab.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          tab.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        }
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Password visibility toggle helper
+  function togglePasswordVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.innerText = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.innerText = 'visibility';
+    }
+  }
+
+  // Password strength logic
+  function calculatePasswordStrength(val) {
+    const bar = document.getElementById('pwd-strength-bar');
+    const label = document.getElementById('pwd-strength-label');
+    if (!bar || !label) return;
+
+    let score = 0;
+    if (val.length >= 8) score++;
+    if (val.length >= 12) score++;
+    if (/[A-Z]/.test(val)) score++;
+    if (/[0-9]/.test(val)) score++;
+    if (/[^A-Za-z0-9]/.test(val)) score++;
+
+    if (score <= 1) {
+      bar.style.width = '20%';
+      bar.className = 'bg-error h-full transition-all duration-300';
+      label.innerText = 'Fragile / Unsafe';
+      label.className = 'text-error font-medium';
+    } else if (score <= 3) {
+      bar.style.width = '60%';
+      bar.className = 'bg-tertiary h-full transition-all duration-300';
+      label.innerText = 'Standard Strength';
+      label.className = 'text-tertiary font-medium';
+    } else {
+      bar.style.width = '100%';
+      bar.className = 'bg-secondary h-full transition-all duration-300';
+      label.innerText = 'Enterprise High-Assurance';
+      label.className = 'text-secondary font-medium';
+    }
+  }
+
+  // Quick Demo Sign In
+  function quickDemoSignIn() {
+    document.getElementById('signin-email').value = 'sarah.jenkins@horizontravel.com';
+    document.getElementById('signin-password').value = 'ProteusDemo2025!';
+    switchView('profile');
+  }
+
+  function handleSignInSubmit() {
+    switchView('profile');
+  }
+
+  function handleSignUpSubmit() {
+    switchView('verify');
+  }
+
+  function simulateSSO(provider) {
+    alert(`Connecting to ${provider} SAML/OAuth Gateway... Verified with domain: horizontravel.com`);
+    switchView('profile');
+  }
+
+  function triggerPasswordReset() {
+    const alertBox = document.getElementById('reset-alert');
+    const emailVal = document.getElementById('forgot-email').value;
+    document.getElementById('reset-target-email').innerText = emailVal;
+    alertBox.classList.remove('hidden');
+  }
+
+  function commitNewPassword() {
+    alert('Passphrase successfully renewed! Access token minted.');
+    switchView('signin');
+  }
+
+  // Verification countdown
+  let countdownSecs = 59;
+  let countdownTimer = null;
+  function resendCodeTimer() {
+    const btnText = document.getElementById('countdown-text');
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownSecs = 59;
+    countdownTimer = setInterval(() => {
+      countdownSecs--;
+      if (countdownSecs <= 0) {
+        clearInterval(countdownTimer);
+        btnText.innerText = 'Resend Code (Ready)';
+      } else {
+        btnText.innerText = `Resend Code (${countdownSecs}s)`;
+      }
+    }, 1000);
+  }
+
+  function simulateVerificationSuccess() {
+    alert('Cryptographic token accepted! Welcome to ResolveTrip.');
+    switchView('onboarding');
+  }
+
+  // Wizard Steps Controller
+  function goToWizardStep(stepNumber) {
+    for (let i = 1; i <= 4; i++) {
+      const stepView = document.getElementById('wizard-step-' + i);
+      const stepNode = document.getElementById('step-node-' + i);
+      const stepBar = document.getElementById('step-bar-' + (i - 1));
+
+      if (stepView) {
+        if (i === stepNumber) {
+          stepView.classList.remove('hidden');
+        } else {
+          stepView.classList.add('hidden');
+        }
+      }
+
+      if (stepNode) {
+        if (i <= stepNumber) {
+          stepNode.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+          stepNode.classList.add('bg-primary', 'text-on-primary');
+        } else {
+          stepNode.classList.remove('bg-primary', 'text-on-primary');
+          stepNode.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        }
+      }
+
+      if (stepBar && i <= stepNumber) {
+        stepBar.classList.remove('bg-surface-container-high');
+        stepBar.classList.add('bg-primary');
+      }
+    }
+  }
+
+  function addAgentRow() {
+    const list = document.getElementById('agent-invite-list');
+    const div = document.createElement('div');
+    div.className = 'p-3.5 bg-surface-container-low rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-in';
+    div.innerHTML = `
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-sm">NW</div>
+        <div>
+          <input type="text" placeholder="Agent Full Name" value="Devon Miller" class="bg-surface-container-lowest text-on-surface font-label-md text-label-md px-2 py-0.5 rounded outline-none w-40">
+          <input type="email" placeholder="agent@email.com" value="d.miller@horizontravel.com" class="mt-1 bg-surface-container-lowest text-on-surface font-data-mono text-data-mono text-xs px-2 py-0.5 rounded outline-none block w-48">
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <select class="bg-surface-container-lowest text-on-surface font-body-sm text-body-sm px-2.5 py-1 rounded outline-none">
+          <option selected>Travel Agent (Fast Re-accom)</option>
+          <option>Ops Lead (Approval > $1,500)</option>
+        </select>
+        <button onclick="this.closest('.animate-fade-in').remove()" class="text-error hover:opacity-80 p-1">
+          <span class="material-symbols-outlined text-sm">delete</span>
+        </button>
+      </div>
+    `;
+    list.appendChild(div);
+  }
+
+  function launchWorkspaceNow() {
+    alert('ResolveTrip Engine Initialized: 48 PNR Grounding Alerts Live.');
+    switchView('profile');
+  }
+
+  function saveAgentPreferences() {
+    const curr = document.getElementById('pref-currency').value;
+    alert(`Preferences Saved: Currency set to ${curr}. Real-time rebooking engine updated.`);
+  }
+
+  function terminateSession(btn) {
+    if (confirm('Revoke this operator device token immediately?')) {
+      btn.closest('.bg-surface-container-low').remove();
+    }
+  }
+
+  function previewErrorSubstate(type) {
+    ['404', 'expired', 'unauthorized'].forEach(t => {
+      document.getElementById('sub-err-' + t).classList.add('hidden');
+      const b = document.getElementById('err-btn-' + t);
+      b.classList.remove('bg-primary', 'text-on-primary');
+      b.classList.add('bg-surface-container-low', 'text-on-surface');
+    });
+
+    document.getElementById('sub-err-' + type).classList.remove('hidden');
+    const activeB = document.getElementById('err-btn-' + type);
+    activeB.classList.remove('bg-surface-container-low', 'text-on-surface');
+    activeB.classList.add('bg-primary', 'text-on-primary');
+  }
+
+  function generateNewTokenModal() {
+    document.getElementById('token-modal').classList.remove('hidden');
+  }
+
+  function closeTokenModal() {
+    document.getElementById('token-modal').classList.add('hidden');
+  }
+
+  function confirmTokenCreate() {
+    alert('Cryptographic GDS Client Secret Generated.');
+    closeTokenModal();
+  }
+
+  function copyTokenAlert() {
+    alert('GDS Integration Bearer Secret copied to system clipboard.');
+  }
+
+  function revokeTokenAlert(name) {
+    if (confirm(`Revoke and decommission API secret for ${name}? Live automated flight query pipelines will pause.`)) {
+      alert(`${name} credentials invalidated.`);
+    }
+  }
+</script></main></body></html>

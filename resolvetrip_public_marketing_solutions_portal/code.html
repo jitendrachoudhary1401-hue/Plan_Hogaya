@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-container": "#fefcff", "error-container": "#ffdad6", "background": "#faf8ff", "primary-container": "#007bb9", "on-surface-variant": "#3f4850", "primary-fixed-dim": "#93ccff", "on-error-container": "#93000a", "secondary": "#006a61", "surface-bright": "#faf8ff", "outline-variant": "#bfc7d2", "surface-container-low": "#f2f3ff", "on-error": "#ffffff", "on-primary-fixed-variant": "#004b73", "on-background": "#131b2e", "on-secondary": "#ffffff", "on-secondary-fixed-variant": "#005049", "surface-tint": "#006398", "on-secondary-fixed": "#00201d", "error": "#ba1a1a", "on-primary": "#ffffff", "on-secondary-container": "#006f66", "primary": "#006194", "on-tertiary": "#ffffff", "secondary-fixed-dim": "#6bd8cb", "surface-container-lowest": "#ffffff", "tertiary-container": "#316bf3", "secondary-fixed": "#89f5e7", "on-surface": "#131b2e", "surface-container-high": "#e2e7ff", "surface-container": "#eaedff", "secondary-container": "#86f2e4", "surface-dim": "#d2d9f4", "inverse-surface": "#283044", "tertiary-fixed": "#dbe1ff", "surface-container-highest": "#dae2fd", "tertiary-fixed-dim": "#b4c5ff", "primary-fixed": "#cce5ff", "outline": "#707881", "on-tertiary-fixed-variant": "#003ea8", "on-primary-container": "#fdfcff", "inverse-on-surface": "#eef0ff", "surface": "#faf8ff", "on-tertiary-fixed": "#00174b", "on-primary-fixed": "#001d31", "inverse-primary": "#93ccff", "surface-variant": "dae2fd", "tertiary": "#0051d5" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "margin-lg": "2rem", "space-sm": "0.5rem", "margin-md": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "margin": "1rem", "gutter": "1rem", "gutter-md": "1.5rem", "space-xs": "0.25rem", "gutter-lg": "1.5rem" }, "fontFamily": { "headline-md": ["Plus Jakarta Sans"], "body-lg": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "label-sm": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Inter"], "data-mono": ["JetBrains Mono"], "label-md": ["Inter"], "headline-xl": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Inter"] }, "fontSize": { "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}], "headline-lg-mobile": ["22px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><div class="w-full bg-inverse-surface text-inverse-on-surface px-margin-lg py-space-xs"><div class="w-full flex flex-wrap items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><span class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></span><span class="font-label-sm text-label-sm uppercase tracking-wide">ResolveTrip Interactive Prototype — Decision-Support Engine</span></div><div class="flex items-center gap-space-sm font-label-sm text-label-sm"><span class="text-outline-variant">Switch Mode:</span><a class="text-primary-fixed hover:text-on-primary font-label-sm text-label-sm" data-path="home" href="#">Public Website</a><span class="text-outline-variant">|</span><a class="text-inverse-on-surface hover:text-primary-fixed font-label-sm text-label-sm" data-path="overview-dashboard" href="#">Auth Workspace</a><span class="text-outline-variant">|</span><a class="text-outline-variant hover:text-inverse-on-surface font-label-sm text-label-sm" href="#">Reset Demo State</a></div></div></div><header class="fixed top-7 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><img alt="ResolveTrip Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlRr0kxNg01MGIhFzRWrMe0uQbEHU4Ro2Z1Ao3DVALfFcUPLdUCTjSI5H8wiIapUIcn3iI8_diUr733CDs8JbmPUP5yv1ae0mjO_yR-Uk83dRNgnN_P08rHKQ34BhV9-OVcNEZ2DSakTwDEPvKevryQLMeYfddx26fpZ3kimPMQKdhBTGoqSpxXHGUOapVacNwRi7m28wlp4S4u40ny3z1lFA9M3upFRMtR_Vm5tK0"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">ResolveTrip</span></div><nav class="hidden xl:flex items-center gap-space-md" data-active-classes="bg-primary-container text-on-primary-container font-label-md text-label-md px-space-sm py-space-xs rounded-lg"><a aria-current="page" class="transition-colors bg-primary-container text-on-primary-container font-label-md text-label-md px-space-sm py-space-xs rounded-lg" data-path="home" href="#">Home</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Product / Features</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="solutions" href="#">Solutions</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="about-us" href="#">About Us</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="contact" href="#">Contact</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="faq" href="#">FAQ</a></nav><div class="flex items-center gap-space-sm"><a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-sm py-space-xs transition-colors" data-path="login" href="#">Sign In</a><a class="font-label-md text-label-md bg-surface-container-high text-on-surface hover:bg-surface-container-highest px-space-md py-space-xs rounded-lg transition-colors" data-path="overview-dashboard" href="#">Explore Demo</a><a class="font-label-md text-label-md bg-primary text-on-primary hover:bg-primary-container px-space-md py-space-xs rounded-lg transition-colors shadow-[0_1px_8px_rgba(0,0,0,0.06)]" data-path="login" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- View Switcher Subnav Bar -->
+<div class="w-full bg-surface-container-low shadow-sm sticky top-23 z-40 px-margin-lg py-space-xs">
+<div class="max-w-7xl mx-auto flex items-center justify-between overflow-x-auto gap-space-md py-1 no-scrollbar">
+<div class="flex items-center gap-space-xs shrink-0" id="section-nav-group">
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-primary bg-surface-container-highest transition-colors" onclick="scrollToSection('hero-view')">Overview</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('demo-preview-view')">Live Incident Card</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('features-view')">Engine &amp; Features</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('how-it-works-view')">5-Step Pipeline</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('solutions-view')">Solutions Matrix</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('pricing-view')">Pricing</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('contact-view')">Contact / Book Demo</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" onclick="scrollToSection('faq-view')">FAQ</button>
+<button class="section-nav-btn px-space-sm py-1 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-1" onclick="openLegalModal()">
+<span class="material-symbols-outlined text-[15px]">verified_user</span> Legal &amp; Trust
+        </button>
+</div>
+<div class="shrink-0 flex items-center gap-space-xs">
+<span class="font-data-mono text-[11px] text-secondary font-semibold bg-surface-container px-2 py-0.5 rounded-full">GDS Feed: Connected</span>
+</div>
+</div>
+</div>
+<!-- HERO SECTION -->
+<section class="relative w-full px-margin-lg py-space-xl overflow-hidden" id="hero-view">
+<div class="max-w-7xl mx-auto flex flex-col items-center text-center gap-space-lg relative z-10">
+<!-- Top Tag -->
+<div class="inline-flex items-center gap-2 px-space-sm py-1 rounded-full bg-surface-container shadow-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary">Mission-Critical AI Decision Support</span>
+<span class="text-outline-variant font-data-mono text-[11px]">|</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Real-Time Multi-Modal Recovery</span>
+</div>
+<!-- Hero Headline -->
+<div class="max-w-4xl flex flex-col gap-space-sm">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight leading-tight">
+          When Travel Disruptions Strike, Rebuild Intact Itineraries <span class="text-primary underline decoration-primary-fixed decoration-4 underline-offset-8">in Seconds</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mt-2">
+          Autonomous disruption triage engineered for corporate travel risk directors and global TMC operations desks. Predict cascading impact, recalculate dependent bookings, and protect duty of care in high-stakes travel anomalies.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap items-center justify-center gap-space-md">
+<a class="px-space-lg py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg shadow-md transition-all flex items-center gap-2" data-path="overview-dashboard" href="#">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+          Launch Interactive Demo
+        </a>
+<button class="px-space-lg py-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-lg text-label-lg shadow-sm transition-all flex items-center gap-2" onclick="scrollToSection('contact-view')">
+<span class="material-symbols-outlined text-[20px]">calendar_add_on</span>
+          Get Started Free Trial
+        </button>
+<button class="px-space-md py-3 rounded-lg bg-surface hover:bg-surface-container-low text-on-surface-variant font-label-lg text-label-lg transition-all flex items-center gap-1" onclick="scrollToSection('demo-preview-view')">
+          Explore Mumbai Disruption Scenario
+          <span class="material-symbols-outlined text-[18px]">south</span>
+</button>
+</div>
+<!-- Trust Badges & Integrations -->
+<div class="w-full max-w-4xl pt-space-lg flex flex-col items-center gap-space-sm">
+<p class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Illustrative Decision Support Prototype • Integrates with Global Feeds</p>
+<div class="w-full grid grid-cols-2 md:grid-cols-5 gap-space-sm text-center">
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">flight_takeoff</span>
+<span class="font-headline-sm text-[13px] text-on-surface">Amadeus GDS</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+<span class="font-headline-sm text-[13px] text-on-surface">Sabre Global</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">swap_calls</span>
+<span class="font-headline-sm text-[13px] text-on-surface">IATA NDC APIs</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">train</span>
+<span class="font-headline-sm text-[13px] text-on-surface">Rail &amp; HSR Connect</span>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex items-center justify-center gap-2 col-span-2 md:col-span-1">
+<span class="material-symbols-outlined text-tertiary text-[20px]">hotel</span>
+<span class="font-headline-sm text-[13px] text-on-surface">Direct PMS Hotel</span>
+</div>
+</div>
+</div>
+<!-- Metrics Ribbon -->
+<div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-md text-left">
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">timer</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">8.4s</div>
+<div class="font-label-md text-label-md text-primary font-semibold">Mean Time to Resync (MTTR)</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Compresses 45-minute agent triage down to an audited instant rebook.</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">shield</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">100%</div>
+<div class="font-label-md text-label-md text-secondary font-semibold">Duty of Care Compliance</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automated geo-fencing and instant policy conformity checks for travelers.</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">account_tree</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface">94.8%</div>
+<div class="font-label-md text-label-md text-tertiary font-semibold">Cascading Anomaly Prevention</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Hotel late arrival, car rental pickup windows, and executive meetings preserved.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE PRODUCT PREVIEW SECTION -->
+<section class="w-full px-margin-lg py-space-xl bg-surface-container-low" id="demo-preview-view">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Live Multi-Modal Scenario Engine</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Interactive Disruption Simulator: Mumbai Airway Corridors</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+            Experience how ResolveTrip detects a flight delay, identifies dependent transfers and high-value dining activities, and builds actionable recovery alternatives with zero agent friction.
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Live PNR State:</span>
+<span class="font-data-mono text-[12px] bg-surface-container px-2 py-1 rounded text-on-surface font-bold">RT-9041-BOM</span>
+</div>
+</div>
+<!-- Main Scenario Workspace Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-md flex flex-col gap-space-md">
+<!-- Status Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm p-space-sm bg-surface-container rounded-lg">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-md text-label-md text-error font-semibold">Active Inbound Disruption Detected</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• BOM Chhatrapati Shivaji Int'l (VABB)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-error text-on-error font-label-sm text-label-sm transition-all" id="btn-state-delay" onclick="toggleScenarioSimulation('delayed')">Simulate +2h 15m Delay</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all" id="btn-state-recovered" onclick="toggleScenarioSimulation('recovered')">Preview Applied Recovery</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all" id="btn-state-reset" onclick="toggleScenarioSimulation('reset')">Reset Baseline</button>
+</div>
+</div>
+<!-- 3-Column Incident Anatomy -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Column 1: Cascading Timeline (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-low p-space-md rounded-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Cascading Dependency Chain</span>
+<span class="font-label-sm text-label-sm text-outline uppercase">Linked Units: 3</span>
+</div>
+<!-- Segment 1: Flight -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex flex-col gap-1 relative overflow-hidden">
+<div class="w-1.5 absolute left-0 top-0 bottom-0 bg-error" id="seg-1-indicator"></div>
+<div class="pl-2 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">flight</span> Leg 1 • Air India AI-640
+                </span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold" id="seg-1-badge">Delayed +135 Min</span>
+</div>
+<div class="pl-2 flex items-center justify-between mt-1">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">DEL → BOM</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">STD: 16:30 • <span class="text-error font-semibold" id="seg-1-eta">ETA: 21:05 IST</span></div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Gate B24</span>
+<div class="font-body-sm text-[11px] text-outline">Aircraft swap in DEL</div>
+</div>
+</div>
+</div>
+<!-- Connector Ribbon -->
+<div class="flex items-center gap-2 pl-4 text-error" id="connector-1">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-body-sm text-[12px] font-semibold">Breakage: Scheduled Chauffeur window closes at 19:45 IST</span>
+</div>
+<!-- Segment 2: Transfer -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex flex-col gap-1 relative overflow-hidden">
+<div class="w-1.5 absolute left-0 top-0 bottom-0 bg-error" id="seg-2-indicator"></div>
+<div class="pl-2 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_taxi</span> Leg 2 • Blacklane VIP Transfer
+                </span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold" id="seg-2-badge">Missed Pickup</span>
+</div>
+<div class="pl-2 flex items-center justify-between mt-1">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">BOM T2 → The Taj Mahal Palace</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">Scheduled: 19:15 • <span class="text-error font-semibold" id="seg-2-eta">Driver No-Show Risk</span></div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Mercedes E-Class</span>
+<div class="font-body-sm text-[11px] text-outline">Requires re-dispatch</div>
+</div>
+</div>
+</div>
+<!-- Connector Ribbon -->
+<div class="flex items-center gap-2 pl-4 text-error" id="connector-2">
+<span class="material-symbols-outlined text-[18px]">error_outline</span>
+<span class="font-body-sm text-[12px] font-semibold">Cascade: Executive Dinner Reservation at Wasabi strictly at 20:30 IST</span>
+</div>
+<!-- Segment 3: Dinner Activity -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg shadow-sm flex flex-col gap-1 relative overflow-hidden">
+<div class="w-1.5 absolute left-0 top-0 bottom-0 bg-error" id="seg-3-indicator"></div>
+<div class="pl-2 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-semibold uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">restaurant</span> Leg 3 • Wasabi by Morimoto
+                </span>
+<span class="px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold" id="seg-3-badge">Table at Risk</span>
+</div>
+<div class="pl-2 flex items-center justify-between mt-1">
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface">Client Strategic Dinner (4 Pax)</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">Booked: 20:30 IST • <span class="text-error font-semibold" id="seg-3-eta">Expected Arrival: 22:15 IST</span></div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">VIP Corp Account</span>
+<div class="font-body-sm text-[11px] text-outline">Cancellation penalty: $320</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2: Recovery Plan Recommendations (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface">Algorithmic Recovery Options</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Auto-evaluated across schedule, carrier SLA, executive policy, and direct vendor API inventory.</p>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container rounded font-bold text-primary">Ranked by Decision Engine</span>
+</div>
+<!-- Recommendation Card Option A (Selected by default) -->
+<div class="bg-surface-container p-space-md rounded-xl flex flex-col gap-space-sm relative transition-all" id="option-a-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-headline-sm text-[12px] flex items-center justify-center">1</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Recommended Plan A: Seamless Push &amp; Re-sequence</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-[10px] font-bold">Best Integrity (98%)</span>
+</div>
+<span class="font-data-mono text-[12px] text-on-surface font-bold">+$48 Delta Total</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-1">
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Flight Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Protect AI-640 (Seats 2D/2F kept)</p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Transfer Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Shift Blacklane to 21:15 IST (No Fee)</p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Dining Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Auto-Reschedule Table to 22:00 IST</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-[12px] text-on-surface-variant">Automated SMS &amp; WhatsApp dispatch ready for passenger &amp; driver.</span>
+<button class="px-space-md py-1.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold transition-all" onclick="applyRecovery('Plan A')">Authorize Plan A</button>
+</div>
+</div>
+<!-- Recommendation Card Option B -->
+<div class="bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl flex flex-col gap-space-sm transition-all" id="option-b-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface font-headline-sm text-[12px] flex items-center justify-center">2</span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Alternative Plan B: Standby Shuttle Vistara UK-995</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-[10px]">Earlier Flight (+1h arrival)</span>
+</div>
+<span class="font-data-mono text-[12px] text-on-surface font-bold">+$210 Air Re-issue</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2 mt-1">
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Flight Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Rebook Vistara departing 17:15</p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Transfer Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Maintain 20:00 Chauffeur Window</p>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded">
+<span class="font-label-sm text-[11px] text-outline">Dining Action</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Preserve Original 20:30 Table</p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-[12px] text-on-surface-variant">Requires passenger gate sprint (35 min transfer window in DEL).</span>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="applyRecovery('Plan B')">Authorize Plan B</button>
+</div>
+</div>
+<!-- Agent Triage Summary Box -->
+<div class="bg-surface-container-lowest p-space-sm rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">psychology</span>
+<span class="font-body-sm text-body-sm text-on-surface">Agent Confidence Score: <strong class="text-secondary font-headline-sm">99.4%</strong> without breaking corporate policy cap.</span>
+</div>
+<a class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" data-path="overview-dashboard" href="#">
+                Open in Full Operations Console <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURES & ENGINE SECTION -->
+<section class="w-full px-margin-lg py-space-xl" id="features-view">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs text-center max-w-3xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">System Architecture</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Engineered for Zero-Entropy Travel Triage</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Traditional rebooking treats segments in isolation. ResolveTrip treats whole itineraries as interconnected computational graphs.</p>
+</div>
+<!-- Bento Grid (4 Core Pillars) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-md">
+<!-- Feature 1: Connected Booking Dependencies (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">hub</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Graph Neural Triage</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-1">Connected Multi-Modal Booking Dependencies</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Itineraries are living ecosystems. A flight delay isn't just an aviation event; it threatens train departures, rental pickups, room guarantees, and keynote sessions. Our dependency graph continuously monitors every downstream node in real-time.
+            </p>
+</div>
+<!-- Visual diagram -->
+<div class="mt-space-md bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center justify-between text-center font-data-mono text-[11px] text-on-surface">
+<div class="bg-surface-container-lowest px-3 py-2 rounded shadow-xs">FLIGHT [AI-640]</div>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<div class="bg-surface-container-lowest px-3 py-2 rounded shadow-xs">CHAUFFEUR [BL-09]</div>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<div class="bg-surface-container-lowest px-3 py-2 rounded shadow-xs">HOTEL [TAJ BOM]</div>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<div class="bg-surface-container-lowest px-3 py-2 rounded shadow-xs">MEETING [WASABI]</div>
+</div>
+</div>
+</div>
+<!-- Feature 2: Multi-Tier Impact Analysis (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">analytics</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Predictive Risk Modelling</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Multi-Tier Severity &amp; Cascading Impact Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Calculates financial risk exposure, traveler fatigue indexes, and strict contractual cancellation penalties before executing re-accommodation actions.
+            </p>
+</div>
+<div class="mt-space-md bg-surface-container-low p-space-sm rounded-xl flex items-center justify-around text-center">
+<div>
+<div class="font-headline-sm text-error font-bold">$1.8k</div>
+<span class="font-label-sm text-[10px] text-outline">Penalty Protected</span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<div class="font-headline-sm text-secondary font-bold">&lt; 40 min</div>
+<span class="font-label-sm text-[10px] text-outline">Buffer Tolerance</span>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div>
+<div class="font-headline-sm text-primary font-bold">100%</div>
+<span class="font-label-sm text-[10px] text-outline">Policy Match</span>
+</div>
+</div>
+</div>
+<!-- Feature 3: Algorithmic Recovery Comparisons (6 cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">compare_arrows</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-tertiary font-bold">Multi-Objective Optimization</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Algorithmic Recovery Comparisons</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Side-by-side trade-off matrix: Evaluate cost vs. arrival delay vs. cabin class preservation. Operations agents can sort choices by total downtime, carbon impact, or company budget constraints in real time.
+            </p>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-xl flex flex-col gap-1 font-body-sm text-[12px]">
+<div class="flex items-center justify-between text-on-surface font-semibold">
+<span>Optimization Objective</span>
+<span>Weight Factor</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Traveler Fatigue Mitigation</span>
+<span class="font-data-mono font-bold text-primary">0.85 (High)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span>Fare Re-issue Differential</span>
+<span class="font-data-mono font-bold text-primary">0.60 (Medium)</span>
+</div>
+</div>
+</div>
+<!-- Feature 4: Human-in-the-Loop Decision Auditing (6 cols) -->
+<div class="lg:col-span-6 bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-[28px]">verified_user</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-bold">Enterprise Governance</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Human-in-the-Loop Decision Auditing</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+              Autonomous execution when you want it; agent oversight when you need it. Every recommendation provides reasoning trace logs, PNR audit remarks, and instant undo capability to ensure institutional trust.
+            </p>
+</div>
+<div class="mt-space-md p-space-sm bg-surface-container-low rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">assignment_turned_in</span>
+<span class="font-body-sm text-[12px] text-on-surface">Cryptographic PNR Event Stamp &amp; GDS OSI/SSR generation enabled.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS: 5-STEP PIPELINE SECTION -->
+<section class="w-full px-margin-lg py-space-xl bg-surface-container-low" id="how-it-works-view">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs text-center max-w-3xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Operational Workflow</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">The 5-Step Continuous Disruption Pipeline</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">From first telemetry ping to synchronized itinerary, observe how ResolveTrip resolves travel volatility.</p>
+</div>
+<!-- 5-Step Stepper Horizontal Layout -->
+<div class="grid grid-cols-1 md:grid-cols-5 gap-space-md relative">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-all">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center mb-space-sm">1</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Phase 01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Ingest Itinerary</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Continuous live sync via Amadeus, Sabre, and direct NDC channels. Builds an active directed acyclic graph (DAG) of all travel segments.
+            </p>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container">
+<span class="font-data-mono text-[10px] text-primary font-semibold">• GDS Webhook Trigger</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-all">
+<div>
+<div class="w-8 h-8 rounded-full bg-tertiary text-on-tertiary font-headline-sm text-headline-sm flex items-center justify-center mb-space-sm">2</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Phase 02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Disruption Event</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Aviation feeds, FAA/Eurocontrol ground stop alerts, weather radar anomalies, and airline ops messages trigger instant trip state evaluations.
+            </p>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container">
+<span class="font-data-mono text-[10px] text-error font-semibold">• Delta &gt; 15 min threshold</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-all">
+<div>
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary font-headline-sm text-headline-sm flex items-center justify-center mb-space-sm">3</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Phase 03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Impact Mapping</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Propagates delay shocks downstream. Identifies missed connections, expired transfer buffers, and lost hotel check-in guarantee hours.
+            </p>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container">
+<span class="font-data-mono text-[10px] text-secondary font-semibold">• Risk Topology Scanned</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-all">
+<div>
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center mb-space-sm">4</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Phase 04</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Ranked Options</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Synthesizes real-time live alternative seats, trains, and VIP cars. Generates policy-compliant recovery packages ranked by viability.
+            </p>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container">
+<span class="font-data-mono text-[10px] text-primary font-semibold">• Algorithmic Scoring</span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative group hover:shadow-md transition-all">
+<div>
+<div class="w-8 h-8 rounded-full bg-on-surface text-surface font-headline-sm text-headline-sm flex items-center justify-center mb-space-sm">5</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Phase 05</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Sync Working Plan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">
+              Agent one-click execution or autonomous auto-approval pushes confirmed PNR updates, vendor notices, and native traveler push alerts.
+            </p>
+</div>
+<div class="mt-space-sm pt-space-sm border-t border-surface-container">
+<span class="font-data-mono text-[10px] text-secondary font-semibold">• Total Loop: 8.4 Seconds</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SOLUTIONS MATRIX SECTION (TMC vs Corporate Risk) -->
+<section class="w-full px-margin-lg py-space-xl" id="solutions-view">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs text-center max-w-3xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Role-Tailored Environments</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Tailored for High-Volume Operations &amp; Corporate Governance</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Explore how ResolveTrip accelerates agent throughput and delivers boardroom-level Duty of Care compliance.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Solution 1: TMC Operational Desks -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">support_agent</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">For Travel Management Companies (TMCs)</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">TMC Operational &amp; After-Hours Desks</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Designed for high-pressure agent consoles navigating weather ground-stops and mass airline strike events. Replaces manual multi-tab terminal switching with unified triage.
+            </p>
+<ul class="flex flex-col gap-space-sm mb-space-lg">
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Bulk Disruption Re-accommodation:</strong>
+<span class="text-on-surface-variant font-body-sm block">Rebook 250+ affected passengers simultaneously using rule-based airline alliance preferences.</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Two-Way GDS PNR Synchronization:</strong>
+<span class="text-on-surface-variant font-body-sm block">Auto-writes SSR, OSI, and remark history lines directly back to native Sabre and Amadeus records.</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Agent Queue Workload Levelling:</strong>
+<span class="text-on-surface-variant font-body-sm block">Prioritize high-tier VIP travelers and tight connection windows into dedicated express resolution queues.</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Result: 4.2x Faster Incident Resolution</span>
+<a class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary-container transition-all" data-path="overview-dashboard" href="#">Launch TMC Workspace</a>
+</div>
+</div>
+<!-- Solution 2: Corporate Travel Risk Managers -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px]">security</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">For Corporate Travel &amp; HR Security</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Corporate Travel Risk &amp; Duty of Care</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Complete oversight for Global Travel Managers, Executive Assistants, and Security Officers ensuring employees are protected, located, and swiftly re-routed during crises.
+            </p>
+<ul class="flex flex-col gap-space-sm mb-space-lg">
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Real-Time Traveler Geo-Locate:</strong>
+<span class="text-on-surface-variant font-body-sm block">Instant visualization of active employees in transit with proximity alerts to severe weather or geopolitical zones.</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Autonomous Policy Adherence:</strong>
+<span class="text-on-surface-variant font-body-sm block">Rebooking choices enforce cabin grade, authorized hotel tier, and maximum ground budget rules automatically.</span>
+</div>
+</li>
+<li class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">check_circle</span>
+<div>
+<strong class="text-on-surface font-label-lg">Direct Traveler Mobile Sync:</strong>
+<span class="text-on-surface-variant font-body-sm block">Deliver streamlined, single-tap acceptance prompts to travelers via SMS, email, and corporate Slack channels.</span>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Result: 100% Policy Conformity</span>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold transition-all" onclick="scrollToSection('contact-view')">Request Enterprise Pilot</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PRICING SECTION -->
+<section class="w-full px-margin-lg py-space-xl bg-surface-container-low" id="pricing-view">
+<div class="max-w-7xl mx-auto flex flex-col gap-space-xl">
+<div class="flex flex-col gap-space-xs text-center max-w-3xl mx-auto">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Transparent B2B Licensing</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Built to Scale with Your Active Passenger Volume</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Simple annual or per-disruption licensing with zero lock-in during testing phases.</p>
+<div class="inline-block mt-2 p-2 bg-surface-container rounded font-label-sm text-label-sm text-outline">
+          * Notice: Illustrative Demo Pricing • Decision Support Platform Licensing Structure
+        </div>
+</div>
+<!-- 3 Tier Pricing Table -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg items-stretch">
+<!-- Tier 1: Starter Agency -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-bold">Starter Agency</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px]">Up to 5 Desks</span>
+</div>
+<div class="flex items-baseline gap-1 my-space-md">
+<span class="font-headline-xl text-[44px] text-on-surface font-bold">$799</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ month</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Essential autonomous triage for regional travel agencies and boutique corporate flight desks.</p>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Up to 1,500 active PNR syncs / mo
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Amadeus &amp; Sabre standard webhook
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Multi-tier impact visualization
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Email notification triggers
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-outline">
+<span class="material-symbols-outlined text-[18px]">close</span> Bulk batch auto-rebooking
+              </div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all" onclick="scrollToSection('contact-view')">Start 14-Day Free Pilot</button>
+</div>
+<!-- Tier 2: Enterprise TMC (Featured) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-lg flex flex-col justify-between relative ring-2 ring-primary">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm uppercase font-bold tracking-wider shadow-sm">
+            Most Popular for TMCs
+          </div>
+<div>
+<div class="flex items-center justify-between mb-space-sm mt-1">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Enterprise TMC</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-[11px] font-bold">Unlimited Desks</span>
+</div>
+<div class="flex items-baseline gap-1 my-space-md">
+<span class="font-headline-xl text-[44px] text-on-surface font-bold">$2,450</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ month</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Full-scale engine for large TMC operational command centers, 24/7 after-hours triage, and global duty of care.</p>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Up to 15,000 active PNR syncs / mo
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Direct 2-Way GDS &amp; NDC PNR write-back
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Bulk batch re-accommodation engine
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Traveler WhatsApp / SMS two-way voting
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> 99.99% SLA &amp; Dedicated Support Desk
+              </div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all" onclick="scrollToSection('contact-view')">Select Enterprise TMC</button>
+</div>
+<!-- Tier 3: Custom Global Network -->
+<div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md uppercase tracking-wider text-outline font-bold">Custom Network</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[11px]">Global Alliance</span>
+</div>
+<div class="flex items-baseline gap-1 my-space-md">
+<span class="font-headline-xl text-[44px] text-on-surface font-bold">Custom</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ bespoke SLA</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">For airline alliances, mega-TMCs, and multinational corporations requiring dedicated on-prem or sovereign cloud deployment.</p>
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Unlimited Global Itineraries
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Custom Airline / Railway inventory connectors
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Air-gapped / Sovereign deployment options
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Custom AI ranking policy weight models
+              </div>
+<div class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[18px]">check</span> Dedicated Technical Account Manager (TAM)
+              </div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-all" onclick="scrollToSection('contact-view')">Contact Sales for Architecture Review</button>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE CONTACT & DEMO REQUEST FORM -->
+<section class="w-full px-margin-lg py-space-xl" id="contact-view">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: Form Details & Assurance -->
+<div class="lg:col-span-5 flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Fast-Track Integration</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mt-1">Book an Executive Demonstration</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm">
+            Speak directly with our aviation software engineers. We will benchmark your existing mean-time-to-resync against the ResolveTrip decision engine using simulated disruption datasets.
+          </p>
+<div class="flex flex-col gap-space-md mt-space-lg">
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">bolt</span>
+</div>
+<div>
+<strong class="font-headline-sm text-headline-sm text-on-surface">Live Disruption Sandbox Access</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Immediate provisioning of your team's sandbox workspace preloaded with global airport scenarios.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">dataset</span>
+</div>
+<div>
+<strong class="font-headline-sm text-headline-sm text-on-surface">Bring Your Own PNR Sample</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upload an anonymized PNR file to evaluate automated dependency extraction.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div>
+<strong class="font-headline-sm text-headline-sm text-on-surface">Zero Data Retention in Sandbox</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">SOC 2 Type II compliant environment with ephemeral test caching.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg p-space-md bg-surface-container-low rounded-xl">
+<span class="font-label-sm text-label-sm text-outline uppercase font-semibold">Operations Hotline</span>
+<div class="font-headline-sm text-headline-sm text-on-surface mt-1">+1 (800) 412-RESOLVE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">enterprise-support@resolvetrip.internal</div>
+</div>
+</div>
+<!-- Right Column: Interactive Form Card -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-2xl shadow-md">
+<form class="flex flex-col gap-space-md" id="demo-request-form" onsubmit="handleFormSubmit(event)">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-name">Full Name *</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container focus:outline-none transition-colors" id="form-name" placeholder="Elena Vance" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-email">Work Email Address *</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container focus:outline-none transition-colors" id="form-email" placeholder="elena@globaltravel.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-company">Organization / TMC Name *</label>
+<input class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container focus:outline-none transition-colors" id="form-company" placeholder="AeroDesk Global TMC" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-role">Primary Role</label>
+<select class="h-10 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container focus:outline-none transition-colors" id="form-role">
+<option value="tmc_operations">TMC Operations Lead / Manager</option>
+<option value="corporate_risk">Corporate Travel Risk / HR Officer</option>
+<option value="travel_agent">Senior Travel Agent / Rebooking Specialist</option>
+<option value="technology_leader">CTO / Travel Tech Architect</option>
+<option value="other">Other Evaluation Stakeholder</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-gds">Primary GDS / Booking Core</label>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="accent-primary" name="gds" type="checkbox" value="Amadeus"/>
+<span class="font-body-sm text-[13px] text-on-surface">Amadeus</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="accent-primary" name="gds" type="checkbox" value="Sabre"/>
+<span class="font-body-sm text-[13px] text-on-surface">Sabre</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="accent-primary" name="gds" type="checkbox" value="Travelport"/>
+<span class="font-body-sm text-[13px] text-on-surface">Travelport</span>
+</label>
+<label class="flex items-center gap-2 p-2 rounded bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="accent-primary" name="gds" type="checkbox" value="Direct NDC"/>
+<span class="font-body-sm text-[13px] text-on-surface">Direct NDC</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface font-semibold" for="form-notes">Current Operational Pain Points</label>
+<textarea class="p-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container focus:outline-none transition-colors" id="form-notes" placeholder="E.g., high agent overtime during irregular operations (IRROPS), slow hotel re-confirmations, missed duty-of-care alerts..." rows="3"></textarea>
+</div>
+<div class="flex items-center gap-2">
+<input class="accent-primary" id="form-consent" required="" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="form-consent">
+              I agree to the processing of contact information for demonstration scheduling and evaluation access.
+            </label>
+</div>
+<button class="w-full py-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold shadow-md transition-all flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+            Submit Demo Request &amp; Unlock Sandbox Key
+          </button>
+</form>
+<!-- Submit Feedback Modal (Hidden by default) -->
+<div class="hidden mt-space-md p-space-md bg-surface-container rounded-xl flex items-start gap-space-sm border-l-4 border-secondary" id="form-success-box">
+<span class="material-symbols-outlined text-secondary text-[28px] shrink-0">check_circle</span>
+<div class="flex flex-col gap-1">
+<strong class="font-headline-sm text-headline-sm text-on-surface">Demonstration Environment Activated!</strong>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Thank you. A temporary sandbox token has been generated. You can now immediately launch the authorized operations workspace below or await calendar confirmation from our solutions team.
+            </p>
+<div class="mt-space-sm">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary font-bold hover:underline" data-path="overview-dashboard" href="#">
+                Enter Auth Operations Sandbox Now →
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ SECTION ACCORDION -->
+<section class="w-full px-margin-lg py-space-xl bg-surface-container-low" id="faq-view">
+<div class="max-w-4xl mx-auto flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs text-center">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-bold">Frequently Asked Questions</span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Technical &amp; Operational Architecture FAQ</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Detailed answers on GDS integration, algorithmic safety, and enterprise privacy compliance.</p>
+</div>
+<!-- Search & Category Filters -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<div class="w-full sm:w-80 relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-[18px]">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs" id="faq-search" oninput="filterFaq()" placeholder="Search questions..." type="text"/>
+</div>
+<div class="flex items-center gap-1 overflow-x-auto w-full sm:w-auto">
+<button class="faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary" onclick="setFaqFilter('all')">All</button>
+<button class="faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-highest" onclick="setFaqFilter('integration')">GDS &amp; APIs</button>
+<button class="faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-highest" onclick="setFaqFilter('decision')">Algorithm Logic</button>
+<button class="faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-highest" onclick="setFaqFilter('governance')">Duty of Care</button>
+</div>
+</div>
+<!-- FAQ Items Accordion -->
+<div class="flex flex-col gap-space-sm" id="faq-list-container">
+<!-- FAQ 1 -->
+<div class="faq-item bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden" data-category="integration" data-keywords="amadeus sabre gds webhooks integration">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-sm text-headline-sm text-on-surface">How does ResolveTrip sync with Amadeus, Sabre, and Travelport?</span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md text-on-surface-variant font-body-md text-body-md border-t border-surface-container-low pt-space-sm">
+            ResolveTrip connects via authenticated Webhooks and standard GDS queue monitors. When an airline emits an unconfirmed schedule change (UN/TK status code) or irregular operations message, the platform ingests the raw PNR within 1.2 seconds, constructs the trip dependency graph, and prepares staged re-issue commands ready for agent authorization.
+          </div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden" data-category="decision" data-keywords="automatic autonomous rebooking human approval policy">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-sm text-headline-sm text-on-surface">Does the system automatically rebook tickets without human review?</span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md text-on-surface-variant font-body-md text-body-md border-t border-surface-container-low pt-space-sm">
+            By default, ResolveTrip operates in a strict <strong>Human-in-the-Loop</strong> mode. The engine evaluates millions of combinatoric permutations and ranks the safest options, but leaves the single-click commit command to your certified TMC agent. Enterprise customers can toggle autonomous rebooking for specific low-risk scenarios (e.g., ground transfer time-shifts under $50).
+          </div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden" data-category="governance" data-keywords="duty of care corporate safety compliance tracker">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-sm text-headline-sm text-on-surface">How is Duty of Care guaranteed when flights are grounded?</span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md text-on-surface-variant font-body-md text-body-md border-t border-surface-container-low pt-space-sm">
+            Every itinerary change is matched against ISO 31030 travel risk standards. The system verifies hotel safety certifications, prevents re-routing through high-risk layovers or unscheduled curfew zones, and triggers automated passenger safety check-in pings directly via mobile messaging.
+          </div>
+</div>
+<!-- FAQ 4 -->
+<div class="faq-item bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden" data-category="decision" data-keywords="multi modal ground trains cars hotel cancellation">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-sm text-headline-sm text-on-surface">What happens to non-flight bookings like hotels and train legs?</span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md text-on-surface-variant font-body-md text-body-md border-t border-surface-container-low pt-space-sm">
+            Unlike legacy airline re-accommodation tools that only care about flight legs, ResolveTrip treats hotels, trains, and VIP transfers as primary nodes. When a flight delay breaches the maximum check-in hour, our engine automatically alerts the hotel to protect the reservation against late-arrival cancellation fees or shifts chauffeur pickups in sync.
+          </div>
+</div>
+<!-- FAQ 5 -->
+<div class="faq-item bg-surface-container-lowest rounded-xl shadow-xs overflow-hidden" data-category="integration" data-keywords="ndc lcc low cost carriers ryanair indigo southwest">
+<button class="w-full p-space-md flex items-center justify-between text-left hover:bg-surface-container-low transition-colors" onclick="toggleFaq(this)">
+<span class="font-headline-sm text-headline-sm text-on-surface">Are Low-Cost Carriers (LCCs) and direct NDC content included?</span>
+<span class="material-symbols-outlined text-outline transition-transform duration-200">expand_more</span>
+</button>
+<div class="faq-content hidden px-space-md pb-space-md text-on-surface-variant font-body-md text-body-md border-t border-surface-container-low pt-space-sm">
+            Yes. The platform queries aggregated NDC pipelines and direct aggregators (such as Travelfusion and Duffel) concurrently with traditional GDS inventories, ensuring recovery plans explore all scheduled commercial carriers across the flight corridor.
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- SEAMLESS AUTH LAUNCH BANNER -->
+<section class="w-full px-margin-lg py-space-xl bg-surface">
+<div class="max-w-7xl mx-auto bg-primary rounded-2xl p-space-xl text-on-primary shadow-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-2 max-w-2xl relative z-10">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed font-bold">Interactive Sandbox Environment</span>
+<h2 class="font-headline-xl text-headline-xl text-on-primary">Ready to Test the Operations Dashboard?</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed">
+          Experience the agent workspace: Live PNR grids, active triage queue, dependency map visualizer, and simulated passenger notifications.
+        </p>
+</div>
+<div class="relative z-10 shrink-0 flex flex-col sm:flex-row gap-space-sm">
+<a class="px-space-lg py-3 rounded-lg bg-surface text-primary font-headline-sm text-headline-sm shadow-md hover:bg-surface-container-lowest transition-all text-center" data-path="overview-dashboard" href="#">
+          Open Demo Workspace
+        </a>
+<button class="px-space-md py-3 rounded-lg bg-primary-container text-on-primary-container font-headline-sm text-headline-sm hover:bg-surface-container-high hover:text-on-surface transition-all text-center" onclick="scrollToSection('contact-view')">
+          Schedule Walkthrough
+        </button>
+</div>
+</div>
+</section>
+<!-- LEGAL & TRUST MODAL DIALOG (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-space-md" id="legal-trust-modal">
+<div class="bg-surface rounded-2xl shadow-xl max-w-3xl w-full max-h-[870px] overflow-y-auto p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between border-b border-surface-container pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Legal, Trust &amp; AI Ethics Governance</h3>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface" onclick="closeLegalModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">1. Illustrative Simulation Notice</h4>
+<p>
+            The ResolveTrip web prototype is an illustrative interactive software demonstration representing multi-modal decision-support capabilities for travel management companies and corporate risk desks. Live real-world booking alterations require active GDS connectivity keys and authorized agent credentials.
+          </p>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">2. AI Decision Transparency &amp; Non-Discriminatory Scoring</h4>
+<p>
+            Our algorithmic ranking model evaluates recovery itineraries strictly based on verifiable quantitative inputs: departure/arrival times, minimum connection buffers, contracted corporate travel policies, cabin class rules, and verified GDS fare availability. No personal protected traveler characteristics influence priority queue ranking.
+          </p>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">3. Privacy, PNR Sanitization &amp; GDPR / CCPA Compliance</h4>
+<p>
+            Passenger Name Records (PNR) processed in the live system are tokenized at ingestion. Sensitive passenger identification, passport data, and credit card credentials are never utilized to train generalized models. All data handling complies with ISO 27001 standards and GDPR Article 28 data processor terms.
+          </p>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-1">4. Human Authority (Human-in-the-Loop)</h4>
+<p>
+            ResolveTrip systems provide algorithmic decision-support recommendations. Final contractual commitment of re-ticketing, fare differences, and refund reclaims remains under the governed supervision of authorized TMC personnel or explicitly designated corporate risk travel arrangers.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container">
+<button class="px-space-md py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold" onclick="closeLegalModal()">
+          Understood &amp; Acknowledged
+        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Client-side Interactive Scripts -->
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function toggleScenarioSimulation(mode) {
+    const btnDelay = document.getElementById('btn-state-delay');
+    const btnRecovered = document.getElementById('btn-state-recovered');
+    const btnReset = document.getElementById('btn-state-reset');
+
+    const seg1Ind = document.getElementById('seg-1-indicator');
+    const seg1Badge = document.getElementById('seg-1-badge');
+    const seg1Eta = document.getElementById('seg-1-eta');
+
+    const seg2Ind = document.getElementById('seg-2-indicator');
+    const seg2Badge = document.getElementById('seg-2-badge');
+    const seg2Eta = document.getElementById('seg-2-eta');
+
+    const seg3Ind = document.getElementById('seg-3-indicator');
+    const seg3Badge = document.getElementById('seg-3-badge');
+    const seg3Eta = document.getElementById('seg-3-eta');
+
+    const conn1 = document.getElementById('connector-1');
+    const conn2 = document.getElementById('connector-2');
+
+    if (mode === 'recovered') {
+      // Show Recovered State
+      btnDelay.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+      btnRecovered.className = 'px-space-sm py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm transition-all';
+      btnReset.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+
+      seg1Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-primary';
+      seg1Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-primary-fixed text-on-primary-fixed-variant font-semibold';
+      seg1Badge.innerText = 'Protected AI-640';
+      seg1Eta.className = 'text-primary font-semibold';
+      seg1Eta.innerText = 'ETA: 21:05 (In Transit)';
+
+      seg2Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-secondary';
+      seg2Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-fixed text-on-secondary-fixed font-semibold';
+      seg2Badge.innerText = 'Re-dispatched 21:15';
+      seg2Eta.className = 'text-secondary font-semibold';
+      seg2Eta.innerText = 'Driver Staged at Terminal 2';
+
+      seg3Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-secondary';
+      seg3Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-fixed text-on-secondary-fixed font-semibold';
+      seg3Badge.innerText = 'Confirmed 22:00';
+      seg3Eta.className = 'text-secondary font-semibold';
+      seg3Eta.innerText = 'Table Shift Acknowledged';
+
+      conn1.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span><span class="font-body-sm text-[12px] text-secondary font-semibold">Synchronized: Chauffeur pickup buffered to 21:15 IST</span>';
+      conn2.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span><span class="font-body-sm text-[12px] text-secondary font-semibold">Protected: Restaurant host moved booking to 22:00 IST</span>';
+    } else if (mode === 'reset') {
+      // Clean baseline before delay
+      btnDelay.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+      btnRecovered.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+      btnReset.className = 'px-space-sm py-1 rounded bg-on-surface text-surface font-label-sm text-label-sm transition-all';
+
+      seg1Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-secondary';
+      seg1Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-fixed text-on-secondary-fixed font-semibold';
+      seg1Badge.innerText = 'On Time';
+      seg1Eta.className = 'text-secondary font-semibold';
+      seg1Eta.innerText = 'ETA: 18:50 IST';
+
+      seg2Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-secondary';
+      seg2Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-fixed text-on-secondary-fixed font-semibold';
+      seg2Badge.innerText = 'Confirmed';
+      seg2Eta.className = 'text-on-surface-variant font-semibold';
+      seg2Eta.innerText = 'Pickup: 19:15 IST';
+
+      seg3Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-secondary';
+      seg3Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-secondary-fixed text-on-secondary-fixed font-semibold';
+      seg3Badge.innerText = 'Confirmed';
+      seg3Eta.className = 'text-on-surface-variant font-semibold';
+      seg3Eta.innerText = 'Table for 4 at 20:30 IST';
+
+      conn1.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check</span><span class="font-body-sm text-[12px] text-secondary font-semibold">Buffer Healthy: 25 min transfer window</span>';
+      conn2.innerHTML = '<span class="material-symbols-outlined text-[18px] text-secondary">check</span><span class="font-body-sm text-[12px] text-secondary font-semibold">Buffer Healthy: 45 min transit to Colaba</span>';
+    } else {
+      // Default Delayed State
+      btnDelay.className = 'px-space-sm py-1 rounded bg-error text-on-error font-label-sm text-label-sm transition-all';
+      btnRecovered.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+      btnReset.className = 'px-space-sm py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm hover:bg-surface-container-highest transition-all';
+
+      seg1Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-error';
+      seg1Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold';
+      seg1Badge.innerText = 'Delayed +135 Min';
+      seg1Eta.className = 'text-error font-semibold';
+      seg1Eta.innerText = 'ETA: 21:05 IST';
+
+      seg2Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-error';
+      seg2Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold';
+      seg2Badge.innerText = 'Missed Pickup';
+      seg2Eta.className = 'text-error font-semibold';
+      seg2Eta.innerText = 'Driver No-Show Risk';
+
+      seg3Ind.className = 'w-1.5 absolute left-0 top-0 bottom-0 bg-error';
+      seg3Badge.className = 'px-2 py-0.5 rounded-full font-label-sm text-[10px] bg-error-container text-on-error-container font-semibold';
+      seg3Badge.innerText = 'Table at Risk';
+      seg3Eta.className = 'text-error font-semibold';
+      seg3Eta.innerText = 'Expected Arrival: 22:15 IST';
+
+      conn1.innerHTML = '<span class="material-symbols-outlined text-[18px] text-error">warning</span><span class="font-body-sm text-[12px] text-error font-semibold">Breakage: Scheduled Chauffeur window closes at 19:45 IST</span>';
+      conn2.innerHTML = '<span class="material-symbols-outlined text-[18px] text-error">error_outline</span><span class="font-body-sm text-[12px] text-error font-semibold">Cascade: Executive Dinner Reservation at Wasabi strictly at 20:30 IST</span>';
+    }
+  }
+
+  function applyRecovery(planName) {
+    toggleScenarioSimulation('recovered');
+    alert('Authorized ' + planName + ' for Mumbai PNR RT-9041-BOM! Live GDS remarks updated and passenger SMS dispatched.');
+  }
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const successBox = document.getElementById('form-success-box');
+    if (successBox) {
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (content.classList.contains('hidden')) {
+      content.classList.remove('hidden');
+      if (icon) icon.style.transform = 'rotate(180deg)';
+    } else {
+      content.classList.add('hidden');
+      if (icon) icon.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  function setFaqFilter(cat) {
+    const btns = document.querySelectorAll('.faq-filter-btn');
+    btns.forEach(b => {
+      b.className = 'faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface hover:bg-surface-container-highest';
+    });
+    event.currentTarget.className = 'faq-filter-btn px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary text-on-primary';
+
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+      if (cat === 'all' || item.getAttribute('data-category') === cat) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  function filterFaq() {
+    const q = document.getElementById('faq-search').value.toLowerCase();
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+      const text = item.innerText.toLowerCase();
+      const kw = (item.getAttribute('data-keywords') || '').toLowerCase();
+      if (text.includes(q) || kw.includes(q)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  function openLegalModal() {
+    const m = document.getElementById('legal-trust-modal');
+    if (m) m.classList.remove('hidden');
+  }
+
+  function closeLegalModal() {
+    const m = document.getElementById('legal-trust-modal');
+    if (m) m.classList.add('hidden');
+  }
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.04)] py-space-xl mt-space-xl"><div class="w-full px-margin-lg flex flex-col gap-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><img alt="ResolveTrip Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJQ7y-48y2Ef8BHQbSL6uauZlrhTKEWVk7EW8V68-EVNFiH7KNVL9cE5PGkZ0bGva2LCxn-EuFVaENvAE1f-TZp9bnViD90gfH6ruC4iB4gzBnYSQeh8stUbh-edLx2Tn1mkWernrv6W2bZa1rghoLpao1rOCNvedqmHo0UkeBVKymLdnh0LlhPjxl6Um0OIbhe8woETTIR7QjdsXPhMgYUV-1KU5wIOD6fyCDOcHm"/><span class="font-headline-sm text-headline-sm text-on-surface">ResolveTrip</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Mission-critical flight disruption recovery and automated passenger rebooking engine built for global travel management operations.</p></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Platform</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="features" href="#">Product / Features</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="how-it-works" href="#">How It Works</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="solutions" href="#">Enterprise Solutions</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="pricing" href="#">Commercial Pricing</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Resources</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="about-us" href="#">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="contact" href="#">Global Contact</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="faq" href="#">Support &amp; FAQ</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" data-path="overview-dashboard" href="#">Interactive Sandbox</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-space-xs">Operations Assurance</span><div class="p-space-sm rounded-lg bg-surface-container"><p class="font-label-sm text-label-sm text-on-surface">SLA Uptime: 99.99%</p><p class="font-body-sm text-body-sm text-on-surface-variant">Aviation feeds synchronized via live GDS and NDC pipelines.</p></div></div></div><div class="pt-space-md flex flex-wrap items-center justify-between gap-space-md text-on-surface-variant font-body-sm text-body-sm"><span>© 2025 ResolveTrip Technologies Inc. All rights reserved.</span><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-secondary">ISO 27001 Certified</span><span class="font-label-sm text-label-sm text-secondary">GDPR Compliant</span></div></div></div></footer></body></html>

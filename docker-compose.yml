@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-resolvetrip}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-resolvetrip}
+      POSTGRES_DB: ${POSTGRES_DB:-resolvetrip}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/sql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolvetrip"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      APP_SECRET_KEY: ${APP_SECRET_KEY:-replace-with-32-plus-byte-secret-key}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-resolvetrip}:${POSTGRES_PASSWORD:-resolvetrip}@postgres:5432/${POSTGRES_DB:-resolvetrip}
+      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      DEMO_SEED_ON_STARTUP: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
