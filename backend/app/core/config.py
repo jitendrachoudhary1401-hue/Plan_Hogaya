@@ -21,8 +21,8 @@ class Settings(BaseSettings):
     # Default PostgreSQL URL; tests/local without Postgres can override DATABASE_URL
     database_url: str = f"sqlite:///{(WORKSPACE_ROOT / 'backend' / 'plan_hogaya_dev.db').as_posix()}"
     redis_url: str = "redis://localhost:6379/0"
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
-    cors_origin_regex: Optional[str] = None
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000,https://plan-hogaya.vercel.app"
+    cors_origin_regex: Optional[str] = r"https://plan-hogaya(-[a-z0-9-]+)?\.vercel\.app"
 
     @property
     def cors_origin_list(self) -> List[str]:

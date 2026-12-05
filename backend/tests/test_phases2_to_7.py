@@ -237,3 +237,16 @@ def test_b2b_agency_corporate_and_admin_rbac(client: TestClient):
     admin_ok = client.get("/api/v1/admin/overview", headers=b2b_headers)
     assert admin_ok.status_code == 200
     assert len(admin_ok.json()["providers"]) >= 7
+
+
+def test_cors_preflight_for_vercel_origin(client: TestClient):
+    res = client.options(
+        "/api/v1/search/flight",
+        headers={
+            "Origin": "https://plan-hogaya.vercel.app",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,authorization",
+        },
+    )
+    assert res.status_code == 200
+    assert res.headers.get("access-control-allow-origin") == "https://plan-hogaya.vercel.app"
