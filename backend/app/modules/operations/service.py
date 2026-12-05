@@ -1,6 +1,6 @@
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from sqlalchemy.orm import Session
-from app.modules.operations.models import AuditLog
+from app.modules.operations.models import AuditLog, Notification, SupportTicket
 
 
 def record_audit_event(
@@ -25,3 +25,55 @@ def record_audit_event(
     )
     db.add(entry)
     return entry
+
+
+def create_notification(
+    db: Session,
+    *,
+    user_id: str,
+    trip_id: Optional[str],
+    title: str,
+    body: str,
+    channel: str = "in_app",
+) -> Notification:
+    note = Notification(
+        user_id=user_id,
+        trip_id=trip_id,
+        channel=channel,
+        title=title,
+        body=body,
+    )
+    db.add(note)
+    return note
+
+
+def list_user_notifications(db: Session, user_id: str) -> List[Notification]:
+    return (
+        db.query(Notification)
+        .filter(Notification.user_id == user_id)
+        .order_by(Notification.created_at.desc())
+        .limit(50)
+        .all()
+    )
+
+
+def create_support_ticket(
+    db: Session,
+    *,
+    trip_id: str,
+    created_by_user_id: str,
+    summary: str,
+    priority: str = "medium",
+    disruption_id: Optional[str] = None,
+) -> SupportTicket:
+    ticket = SupportTicket(
+        trip_id=trip_id,
+        disruption_id=disruption_id,
+        created_by_user_id=created_by_user_id,
+        priority=priority,
+        status="open",
+        summary=summary,
+    )
+    db.add(ticket)
+    db.flush()
+    return ticket

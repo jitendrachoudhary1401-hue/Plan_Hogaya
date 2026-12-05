@@ -13,13 +13,23 @@ from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine, get_db
 from app.core.errors import ApiError, error_response
 from app.core.redis_client import check_redis_health
+from app.modules.bookings.router import router as bookings_router
+from app.modules.finance.router import router as finance_router
 from app.modules.identity.router import auth_router, org_router
 from app.modules.identity.service import ensure_standard_roles
+from app.modules.operations.router import router as operations_router
+from app.modules.providers.router import providers_router, search_router
+from app.modules.providers.service import ensure_standard_providers
+from app.modules.recovery.router import router as recovery_router
 from app.modules.trips.router import router as trips_router
 
-# Register all Phase 1 models for metadata creation
+# Register all domain models for metadata creation
+import app.modules.bookings.models  # noqa: F401
+import app.modules.finance.models  # noqa: F401
 import app.modules.identity.models  # noqa: F401
 import app.modules.operations.models  # noqa: F401
+import app.modules.providers.models  # noqa: F401
+import app.modules.recovery.models  # noqa: F401
 import app.modules.trips.models  # noqa: F401
 
 logging.basicConfig(
@@ -35,6 +45,7 @@ async def lifespan(_app: FastAPI):
     db = SessionLocal()
     try:
         ensure_standard_roles(db)
+        ensure_standard_providers(db)
         db.commit()
     finally:
         db.close()
@@ -43,7 +54,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="1.0.0",
+    version="2.0.0",
     description="Plan_Hogaya — Unified Travel Booking, Connected Itinerary & Disruption Recovery Engine",
     lifespan=lifespan,
 )
@@ -111,3 +122,9 @@ def readiness_check(db: Session = Depends(get_db)):
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(org_router, prefix="/api/v1")
 app.include_router(trips_router, prefix="/api/v1")
+app.include_router(search_router, prefix="/api/v1")
+app.include_router(providers_router, prefix="/api/v1")
+app.include_router(bookings_router, prefix="/api/v1")
+app.include_router(finance_router, prefix="/api/v1")
+app.include_router(recovery_router, prefix="/api/v1")
+app.include_router(operations_router, prefix="/api/v1")

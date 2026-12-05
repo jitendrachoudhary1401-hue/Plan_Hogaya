@@ -3,8 +3,13 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ArrowRight, Building2, Plus } from 'lucide-react';
 import { useAuth, UserOrganization } from '@/context/AuthContext';
 import { apiRequest } from '@/lib/api';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { EmptyState, ErrorFromException } from '@/components/ui/EmptyErrorState';
+import { TimelineSkeleton } from '@/components/ui/Skeleton';
 
 export default function OrganizationsPage() {
   const { user, loading, refreshMe } = useAuth();
@@ -16,7 +21,7 @@ export default function OrganizationsPage() {
   const [gstin, setGstin] = useState('');
   const [currency, setCurrency] = useState('INR');
   const [timezone, setTimezone] = useState('Asia/Kolkata');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<unknown>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const loadOrgs = async () => {
@@ -55,118 +60,129 @@ export default function OrganizationsPage() {
       await loadOrgs();
       router.push(`/organizations/${res.organization.id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to create organization');
+      setError(err);
     } finally {
       setSubmitting(false);
     }
   };
 
-  if (loading || !user) return <div className="p-8 text-sm text-slate-500">Loading organizations...</div>;
+  if (loading || !user) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-10">
+        <TimelineSkeleton />
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       <div>
-        <h1 className="font-headline text-2xl font-bold text-slate-900">Organizations</h1>
-        <p className="text-sm text-slate-600 mt-1">
-          Create a travel agency or corporate travel organization and manage team roles.
+        <div className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          Multi-Tenant Workspaces
+        </div>
+        <h1 className="font-headline text-2xl sm:text-3xl font-bold text-ink mt-1">Organizations</h1>
+        <p className="text-sm text-ink-secondary mt-1">
+          Create a travel agency or corporate travel organization and assign granular team roles.
         </p>
       </div>
 
+      <ErrorFromException error={error} />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-          <h2 className="font-headline text-lg font-bold">Create Organization</h2>
-          {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
-              {error}
-            </div>
-          )}
+        <Card className="lg:col-span-5 p-6 space-y-4 h-fit">
+          <div className="flex items-center gap-2">
+            <Building2 className="h-4 w-4 text-sky-500" />
+            <h2 className="font-headline text-lg font-bold text-ink">Create Organization</h2>
+          </div>
+
           <form onSubmit={handleCreate} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Organization Name</label>
+              <label className="block text-xs font-semibold text-ink-secondary mb-1">Organization Name</label>
               <input
                 required
                 minLength={2}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Horizon Travel Agency"
-                className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 text-sm text-ink outline-none focus:border-accent"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Organization Type</label>
+              <label className="block text-xs font-semibold text-ink-secondary mb-1">Organization Type</label>
               <select
                 value={orgType}
                 onChange={(e) => setOrgType(e.target.value as 'agency' | 'corporate')}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 text-sm text-ink outline-none focus:border-accent"
               >
                 <option value="agency">Travel Agency (TMC)</option>
                 <option value="corporate">Corporate Organization</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">GSTIN / Tax ID (optional)</label>
+              <label className="block text-xs font-semibold text-ink-secondary mb-1">GSTIN / Tax ID (optional)</label>
               <input
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value)}
                 placeholder="27AAACH1234F1Z5"
-                className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 text-sm text-ink outline-none focus:border-accent"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Currency</label>
+                <label className="block text-xs font-semibold text-ink-secondary mb-1">Currency</label>
                 <input
                   value={currency}
                   maxLength={3}
                   onChange={(e) => setCurrency(e.target.value.toUpperCase())}
-                  className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                  className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 text-sm text-ink outline-none focus:border-accent"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Timezone</label>
+                <label className="block text-xs font-semibold text-ink-secondary mb-1">Timezone</label>
                 <input
                   value={timezone}
                   onChange={(e) => setTimezone(e.target.value)}
-                  className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                  className="h-10 w-full rounded-xl border border-line-strong bg-canvas px-3 text-sm text-ink outline-none focus:border-accent"
                 />
               </div>
             </div>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="w-full rounded-lg bg-sky-700 py-2.5 text-sm font-semibold text-white hover:bg-sky-800 disabled:opacity-60"
-            >
-              {submitting ? 'Creating...' : 'Create Organization'}
-            </button>
+            <Button type="submit" size="lg" loading={submitting} className="w-full">
+              <Plus className="h-4 w-4" />
+              <span>{submitting ? 'Creating...' : 'Create Organization'}</span>
+            </Button>
           </form>
-        </div>
+        </Card>
 
-        <div className="lg:col-span-7 space-y-3">
-          <h2 className="font-headline text-lg font-bold">Your Organizations ({orgs.length})</h2>
+        <div className="lg:col-span-7 space-y-4">
+          <h2 className="font-headline text-lg font-bold text-ink">Your Organizations ({orgs.length})</h2>
           {orgs.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-              You do not belong to any organization yet. Create one on the left to unlock B2B agency or corporate
-              workspaces.
-            </div>
+            <EmptyState
+              title="No organizations yet"
+              description="Create an agency or corporate workspace on the left to unlock B2B operations consoles."
+            />
           ) : (
             orgs.map((org) => (
-              <Link
-                key={org.id}
-                href={`/organizations/${org.id}`}
-                className="block rounded-xl border border-slate-200 bg-white p-5 hover:border-sky-500 transition"
-              >
-                <div className="flex items-center justify-between">
+              <Card key={org.id} interactive className="p-5">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <div className="font-headline text-base font-bold text-slate-900">{org.name}</div>
-                    <div className="text-xs text-slate-500 mt-0.5">
-                      {org.org_type.toUpperCase()} • {org.default_currency} • {org.default_timezone}
+                    <div className="font-headline text-base font-bold text-ink">{org.name}</div>
+                    <div className="text-xs text-ink-secondary mt-0.5">
+                      {org.org_type.toUpperCase()} · {org.default_currency} · {org.default_timezone}
                     </div>
                   </div>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                    Role: {org.my_role}
-                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <span className="rounded-full border border-line bg-elevated px-3 py-1 font-mono text-[11px] font-semibold text-ink-secondary">
+                      {org.my_role}
+                    </span>
+                    <Link href={`/organizations/${org.id}`}>
+                      <Button variant="secondary" size="sm">
+                        <span>Manage</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
-              </Link>
+              </Card>
             ))
           )}
         </div>

@@ -1,5 +1,5 @@
-from datetime import date
-from typing import Literal, Optional
+from datetime import date, datetime
+from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 
@@ -22,3 +22,45 @@ class TripCreateRequest(BaseModel):
         if self.organization_id is None and self.trip_mode != "b2c":
             raise ValueError("organization_id is required when trip_mode is agency or corporate.")
         return self
+
+
+class ItineraryItemCreateRequest(BaseModel):
+    item_type: Literal["flight", "train", "cab", "hotel", "bus", "activity", "custom"]
+    title: str = Field(min_length=2, max_length=200)
+    sequence_order: Optional[int] = Field(default=None, ge=1)
+    scheduled_start_utc: Optional[datetime] = None
+    scheduled_end_utc: Optional[datetime] = None
+    local_timezone: Optional[str] = Field(default="Asia/Kolkata", max_length=64)
+    location_name: Optional[str] = Field(default=None, max_length=160)
+    location_code: Optional[str] = Field(default=None, max_length=16)
+    data_provenance: Literal["LIVE_PROVIDER", "SANDBOX", "DEMO_ESTIMATE", "MANUAL"] = "MANUAL"
+    metadata: Dict[str, Any] = Field(default_factory=dict)
+    connect_from_item_id: Optional[str] = None
+    dependency_type: Literal["transfer", "connection", "check_in", "schedule"] = "connection"
+    required_buffer_minutes: int = Field(default=30, ge=0, le=1440)
+    estimated_transit_minutes: int = Field(default=15, ge=0, le=720)
+
+
+class ItineraryItemUpdateRequest(BaseModel):
+    title: Optional[str] = Field(default=None, min_length=2, max_length=200)
+    scheduled_start_utc: Optional[datetime] = None
+    scheduled_end_utc: Optional[datetime] = None
+    local_timezone: Optional[str] = Field(default=None, max_length=64)
+    location_name: Optional[str] = Field(default=None, max_length=160)
+    location_code: Optional[str] = Field(default=None, max_length=16)
+    sequence_order: Optional[int] = Field(default=None, ge=1)
+
+
+class DependencyCreateRequest(BaseModel):
+    predecessor_item_id: str
+    successor_item_id: str
+    dependency_type: Literal["transfer", "connection", "check_in", "schedule"] = "connection"
+    required_buffer_minutes: int = Field(default=30, ge=0, le=1440)
+    estimated_transit_minutes: Optional[int] = Field(default=15, ge=0, le=720)
+    notes: Optional[str] = Field(default=None, max_length=300)
+
+
+class DemoTripSeedRequest(BaseModel):
+    organization_id: Optional[str] = None
+    scenario: Literal["delhi_mumbai_pune", "bengaluru_hyderabad_executive"] = "delhi_mumbai_pune"
+    with_disruption: bool = False

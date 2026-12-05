@@ -4,8 +4,12 @@ from alembic import context
 
 from app.core.config import settings
 from app.core.database import Base
+import app.modules.bookings.models  # noqa: F401
+import app.modules.finance.models  # noqa: F401
 import app.modules.identity.models  # noqa: F401
 import app.modules.operations.models  # noqa: F401
+import app.modules.providers.models  # noqa: F401
+import app.modules.recovery.models  # noqa: F401
 import app.modules.trips.models  # noqa: F401
 
 config = context.config
