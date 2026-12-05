@@ -1,5 +1,22 @@
 const TOKEN_KEY = 'plan_hogaya_token';
 
+export function resolveApiBaseUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || '').trim();
+  if (!raw) return '/api/v1';
+  const cleaned = raw.replace(/\/+$/, '');
+  return cleaned.endsWith('/api/v1') ? cleaned : `${cleaned}/api/v1`;
+}
+
+export const API_URL = resolveApiBaseUrl();
+
+export async function getHealth(): Promise<{ status: string; service?: string; environment?: string }> {
+  const response = await fetch(`${API_URL}/health`);
+  if (!response.ok) {
+    throw new Error('Backend connection failed');
+  }
+  return response.json();
+}
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -37,7 +54,7 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || '/api/v1';
+  const baseUrl = resolveApiBaseUrl();
   const res = await fetch(`${baseUrl}${path}`, {
     ...options,
     headers,
