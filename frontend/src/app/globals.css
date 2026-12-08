@@ -1,5 +1,5 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/space-grotesk';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 @import '@fontsource/jetbrains-mono/600.css';
@@ -9,42 +9,40 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f6f8fc;
+  --bg-canvas: #fafafa;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #eff3f9;
-  --bg-surface-glass: rgba(255, 255, 255, 0.86);
-  --text-primary: #0b1324;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --accent-primary: #0284c7;
-  --accent-secondary: #0d9488;
-  --accent-violet: #4f46e5;
-  --grid-dot: rgba(15, 23, 42, 0.06);
-  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
-  --shadow-elevated: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-  --shadow-modal: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+  --bg-surface-elevated: #f4f4f5;
+  --bg-surface-glass: #ffffff;
+  --text-primary: #111111;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent-primary: #2563eb;
+  --accent-secondary: #2563eb;
+  --accent-violet: #52525b;
+  --shadow-card: none;
+  --shadow-elevated: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 8px 24px -4px rgba(0, 0, 0, 0.12);
   color-scheme: light;
 }
 
 .dark {
-  --bg-canvas: #060a13;
-  --bg-surface: #0c1322;
-  --bg-surface-elevated: #121c31;
-  --bg-surface-glass: rgba(10, 16, 30, 0.84);
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --accent-primary: #38bdf8;
-  --accent-secondary: #2dd4bf;
-  --accent-violet: #818cf8;
-  --grid-dot: rgba(148, 163, 184, 0.09);
-  --shadow-card: 0 0 0 1px rgba(148, 163, 184, 0.08);
-  --shadow-elevated: 0 14px 36px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.12);
-  --shadow-modal: 0 28px 60px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(148, 163, 184, 0.18);
+  --bg-canvas: #0a0a0a;
+  --bg-surface: #121212;
+  --bg-surface-elevated: #18181b;
+  --bg-surface-glass: #0a0a0a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+  --accent-primary: #2563eb;
+  --accent-secondary: #2563eb;
+  --accent-violet: #a1a1aa;
+  --shadow-card: none;
+  --shadow-elevated: none;
+  --shadow-modal: 0 16px 40px -8px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
 }
 
@@ -56,20 +54,28 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3, .font-headline {
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 .bg-telemetry-grid {
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: none;
 }
 
 .glass-bar {
   background-color: var(--bg-surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
